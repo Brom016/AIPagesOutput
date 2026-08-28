@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bimbel TNI POLRI</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #059669;
+  --accent: #10b981;
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); overflow-x: hidden; color: #1e293b; line-height: 1.6; }
+
+/* FIX: AUTO CONTRAST UTILITIES */
+.bg-slate-900, .bg-gray-900, .bg-black, .bg-indigo-950 { color: #f8fafc !important; }
+.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, 
+.bg-gray-900 h1, .bg-gray-900 h2, .bg-gray-900 h3, 
+.bg-black h1, .bg-black h2, .bg-black h3 { color: #ffffff !important; }
+.bg-slate-900 p, .bg-gray-900 p, .bg-black p { color: #cbd5e1 !important; }
+
+/* PREMIUM BUTTON DESIGN */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white !important;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  padding: 1.25rem 2.5rem;
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px -5px color-mix(in srgb, var(--primary), transparent 50%);
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--primary), transparent 40%);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pricing-card { border: 2px solid var(--primary); }
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+#sticky-cta.hidden-cta { transform: translateY(100px); opacity: 0; pointer-events: none; }
+#sticky-cta { transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: fixed; bottom: 1.5rem; left: 1rem; right: 1rem; z-index: 50; }
+@media (min-width: 768px) { #sticky-cta { width: 400px; left: auto; right: 2rem; } }
+</style>
+</head>
+<body class="bg-slate-50">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bimbel TNI POLRI - Persiapan Seleksi Perwira & Bintara</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A1628',
+                        'navy-mid': '#102040',
+                        'navy-light': '#1A3260',
+                        gold: '#C8A84B',
+                        'gold-light': '#E8C76B',
+                        'gold-pale': '#F5E8C0',
+                        red: '#C0392B',
+                        'off-white': '#F8F7F4',
+                        'gray-100': '#F1EFE9',
+                        'gray-200': '#DDD9CE',
+                        'gray-400': '#9E9780',
+                        'gray-600': '#5A5548',
+                        'gray-800': '#2C2920',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Source Serif 4', 'serif'],
+                        ui: ['Barlow', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --color-navy: #0A1628;
+            --color-gold: #C8A84B;
+        }
+
+        body { font-family: 'Source Serif 4', serif; background-color: #F8F7F4; color: #2C2920; }
+        
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 50%; background: #C8A84B;
+            transition: all 0.3s ease; transform: translateX(-50%);
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu { 
+            display: none; 
+            border-top: 2px solid #C8A84B; 
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-pattern {
+            background-image: linear-gradient(135deg, rgba(10,22,40,0.95) 0%, rgba(16,32,64,0.9) 100%),
+                              repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 10px);
+        }
+
+        .clip-accent {
+            clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        .rotate-slow { animation: rotate 20s linear infinite; }
+        .rotate-reverse { animation: rotate-back 15s linear infinite; }
+        
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes rotate-back { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+        .float { animation: float 4s ease-in-out infinite; }
+        .float-delayed-1 { animation: float 4.5s ease-in-out infinite 0.5s; }
+        .float-delayed-2 { animation: float 5s ease-in-out infinite 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .wa-float {
+            animation: wa-bounce 3s ease-in-out infinite;
+        }
+        @keyframes wa-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .btn-primary {
+            background-color: #C8A84B;
+            color: #0A1628;
+            font-family: 'Barlow', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-primary:hover { background-color: #E8C76B; transform: translateY(-2px); }
+
+        .service-card:hover {
+            border-color: #C8A84B;
+            background-color: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+
+        .menu-open .mobile-submenu { display: block; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Topbar -->
+    <div class="bg-navy-mid border-b border-gold/20 py-2 px-4 hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-off-white font-ui text-xs tracking-wider">
+            <div class="flex space-x-6">
+                <span><i class="fas fa-phone-alt text-gold mr-2"></i> +62 856-0092-3313</span>
+                <span><i class="fas fa-envelope text-gold mr-2"></i> info@bimbeltnipolri.id</span>
+                <span><i class="fas fa-map-marker-alt text-gold mr-2"></i> Jakarta, Indonesia</span>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-navy shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-gold to-gold-light flex items-center justify-center text-navy font-bold text-xl border-2 border-white/20">
+                        BP
+                    </div>
+                    <div>
+                        <div class="text-white font-heading text-xl leading-none">BIMBEL <span class="text-gold">PRESISI</span></div>
+                        <div class="text-[10px] text-gray-400 font-ui tracking-widest uppercase mt-1">Akademi Persiapan TNI & POLRI</div>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <div class="relative dropdown">
+                        <a href="#" class="nav-link text-white font-heading text-sm uppercase tracking-widest">Bimbel TNI <i class="fas fa-chevron-down text-[10px] ml-1"></i></a>
+                        <div class="absolute dropdown-menu top-full left-0 w-48 bg-navy py-2 shadow-2xl">
+                            <a href="#" class="block px-4 py-2 text-white font-ui text-xs hover:bg-navy-light hover:text-gold transition-colors">AKMIL</a>
+                            <a href="#" class="block px-4 py-2 text-white font-ui text-xs hover:bg-navy-light hover:text-gold transition-colors">AAL / AAU</a>
+                            <a href="#" class="block px-4 py-2 text-white font-ui text-xs hover:bg-navy-light hover:text-gold transition-colors">PA PK TNI</a>
+                        </div>
+                    </div>
+                    <div class="relative dropdown">
+                        <a href="#" class="nav-link text-white font-heading text-sm uppercase tracking-widest">Bimbel Polri <i class="fas fa-chevron-down text-[10px] ml-1"></i></a>
+                        <div class="absolute dropdown-menu top-full left-0 w-48 bg-navy py-2 shadow-2xl">
+                            <a href="#" class="block px-4 py-2 text-white font-ui text-xs hover:bg-navy-light hover:text-gold transition-colors">AKPOL</a>
+                            <a href="#" class="block px-4 py-2 text-white font-ui text-xs hover:bg-navy-light hover:text-gold transition-colors">BINTARA POLRI</a>
+                            <a href="#" class="block px-4 py-2 text-white font-ui text-xs hover:bg-navy-light hover:text-gold transition-colors">SIPSS</a>
+                        </div>
+                    </div>
+                    <a href="#wilayah" class="nav-link text-white font-heading text-sm uppercase tracking-widest">Cabang</a>
+                    <a href="#testimoni" class="nav-link text-white font-heading text-sm uppercase tracking-widest">Alumni</a>
+                    <a href="https://wa.me/6285600923313" class="btn-primary">Daftar</a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-toggle" class="lg:hidden text-white text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-mid border-t border-gold/30">
+            <ul class="px-6 py-4 space-y-4">
+                <li><a href="#" class="block text-white font-heading uppercase text-lg">Bimbel TNI</a></li>
+                <li><a href="#" class="block text-white font-heading uppercase text-lg">Bimbel Polri</a></li>
+                <li><a href="#wilayah" class="block text-white font-heading uppercase text-lg">Wilayah</a></li>
+                <li><a href="https://wa.me/6285600923313" class="block btn-primary w-full text-center">Konsultasi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-navy hero-pattern min-h-[90vh] flex items-center overflow-hidden">
+        <div class="absolute right-0 top-0 h-full w-1/3 bg-gold/10 clip-accent hidden lg:block"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20 relative z-10">
+            <!-- Left Content -->
+            <div class="reveal">
+                <div class="inline-flex items-center space-x-2 bg-gold-pale/10 border border-gold/30 rounded-full px-3 py-1 mb-6">
+                    <span class="w-2 h-2 bg-gold rounded-full"></span>
+                    <span class="text-gold font-ui text-[10px] uppercase tracking-widest font-bold">Penerimaan TA 2025/2026</span>
+                </div>
+                <h1 class="text-white font-heading text-5xl md:text-7xl leading-tight uppercase mb-4">
+                    Jadilah Abdi Negara <br>
+                    <span class="font-display italic text-gold capitalize tracking-normal">Berintegritas</span> Tinggi
+                </h1>
+                <p class="text-gray-400 font-body text-lg mb-8 max-w-lg">
+                    Persiapan eksklusif seleksi TNI & POLRI dengan sistem pelatihan standar perwira. Terukur, disiplin, dan terpercaya.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12">
+                    <a href="https://wa.me/6285600923313" class="btn-primary text-lg px-10">Daftar</a>
+                    <a href="#layanan" class="border border-white/30 text-white font-ui uppercase font-bold tracking-widest px-10 py-3 hover:bg-white/10 transition-all flex items-center justify-center">Lihat Program</a>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
+                    <div>
+                        <div class="text-gold font-heading text-3xl">8.500+</div>
+                        <div class="text-gray-400 font-ui text-[10px] uppercase tracking-wider">Alumni Lolos</div>
+                    </div>
+                    <div class="border-l border-white/10 pl-6">
+                        <div class="text-gold font-heading text-3xl">92%</div>
+                        <div class="text-gray-400 font-ui text-[10px] uppercase tracking-wider">Tingkat Kelulusan</div>
+                    </div>
+                    <div class="border-l border-white/10 pl-6">
+                        <div class="text-gold font-heading text-3xl">38</div>
+                        <div class="text-gray-400 font-ui text-[10px] uppercase tracking-wider">Cabang Provinsi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual -->
+            <div class="hidden lg:flex justify-center items-center relative reveal" style="transition-delay: 200ms;">
+                <!-- Rotating Emblem -->
+                <div class="relative w-[450px] h-[450px] flex items-center justify-center">
+                    <div class="absolute inset-0 border-2 border-dashed border-gold/20 rounded-full rotate-slow"></div>
+                    <div class="absolute inset-8 border border-gold/40 rounded-full rotate-reverse"></div>
+                    <div class="w-64 h-64 rounded-full bg-navy border-4 border-gold flex items-center justify-center shadow-[0_0_50px_rgba(200,168,75,0.2)]">
+                        <i class="fas fa-shield-halved text-7xl text-gold"></i>
+                    </div>
+                    
+                    <!-- Floating Cards -->
+                    <div class="absolute top-0 right-0 float bg-navy-mid border border-gold/30 p-4 shadow-2xl rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-gold"></i>
+                            <span class="text-white font-ui text-xs font-bold uppercase">Garansi Lolos</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-10 -left-10 float-delayed-1 bg-navy-mid border border-gold/30 p-4 shadow-2xl rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-laptop-code text-gold"></i>
+                            <span class="text-white font-ui text-xs font-bold uppercase">Simulasi CAT</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-1/2 -right-12 float-delayed-2 bg-navy-mid border border-gold/30 p-4 shadow-2xl rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-user-shield text-gold"></i>
+                            <span class="text-white font-ui text-xs font-bold uppercase">Mitra Sekolah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Strip -->
+    <section class="bg-gradient-to-r from-navy-mid to-navy-light py-10 reveal">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-2 md:grid-cols-5 gap-8 items-center text-center">
+            <div class="border-r border-gold/10 last:border-0">
+                <div class="text-gold font-heading text-4xl mb-1">200+</div>
+                <div class="text-white/60 font-ui text-[10px] uppercase tracking-widest">Tentor Perwira</div>
+            </div>
+            <div class="border-r border-gold/10 last:border-0">
+                <div class="text-gold font-heading text-4xl mb-1">15th</div>
+                <div class="text-white/60 font-ui text-[10px] uppercase tracking-widest">Pengalaman</div>
+            </div>
+            <div class="border-r border-gold/10 last:border-0">
+                <div class="text-gold font-heading text-4xl mb-1">500k+</div>
+                <div class="text-white/60 font-ui text-[10px] uppercase tracking-widest">Bank Soal</div>
+            </div>
+            <div class="border-r border-gold/10 last:border-0 md:border-r">
+                <div class="text-gold font-heading text-4xl mb-1">100%</div>
+                <div class="text-white/60 font-ui text-[10px] uppercase tracking-widest">Materi Update</div>
+            </div>
+            <div class="last:border-0">
+                <div class="text-gold font-heading text-4xl mb-1">24/7</div>
+                <div class="text-white/60 font-ui text-[10px] uppercase tracking-widest">Layanan Pendamping</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section class="py-24 bg-off-white overflow-hidden" id="tentang">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="font-heading text-gold text-sm tracking-[0.3em] uppercase mb-4">Tentang Lembaga</h2>
+                <h3 class="font-heading text-navy text-4xl md:text-5xl leading-tight uppercase mb-8">Kawah Candradimuka Calon Pemimpin Bangsa</h3>
+                <div class="border-l-4 border-gold pl-6 py-2 mb-8">
+                    <p class="font-body italic text-gray-800 text-xl leading-relaxed">
+                        "Kami tidak hanya memberikan materi pelajaran, kami menempa mental dan fisik untuk membentuk karakter seorang prajurit sejati."
+                    </p>
+                </div>
+                <p class="font-body text-gray-600 mb-10 leading-relaxed">
+                    Berdiri sejak 2009, Bimbel Presisi telah menjadi mitra strategis bagi ribuan pemuda-pemudi Indonesia dalam meniti karir di dunia militer dan kepolisian. Dengan kurikulum yang selalu relevan dengan regulasi terbaru.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="https://wa.me/6285600923313" class="btn-primary">Konsultasi</a>
+                    <a href="#" class="font-ui font-bold uppercase text-navy border-b-2 border-navy/10 hover:border-gold py-1 transition-all">Download Brosur</a>
+                </div>
+            </div>
+            
+            <div class="reveal" style="transition-delay: 200ms;">
+                <div class="bg-navy rounded-2xl p-8 lg:p-12 relative overflow-hidden shadow-2xl">
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-gold/10 rounded-full blur-3xl"></div>
+                    <i class="fas fa-award text-gold text-6xl mb-8"></i>
+                    <h4 class="font-heading text-white text-3xl uppercase mb-4">Standard Nasional</h4>
+                    <p class="text-white/60 mb-8 font-body">Kurikulum kami disusun oleh praktisi dan purnawirawan yang memahami standar kelulusan tes.</p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white/5 border border-white/10 p-4 rounded-lg">
+                            <div class="text-gold font-heading text-2xl">34+</div>
+                            <div class="text-white/40 text-[10px] uppercase font-ui">Provinsi Tercover</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-4 rounded-lg">
+                            <div class="text-gold font-heading text-2xl">5.0</div>
+                            <div class="text-white/40 text-[10px] uppercase font-ui">Rating Alumni</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-4 rounded-lg">
+                            <div class="text-gold font-heading text-2xl">80%</div>
+                            <div class="text-white/40 text-[10px] uppercase font-ui">Fisik Prima</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-4 rounded-lg">
+                            <div class="text-gold font-heading text-2xl">95%</div>
+                            <div class="text-white/40 text-[10px] uppercase font-ui">Psikotes Lolos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mengapa Kami -->
+    <section class="py-24 bg-white" id="mengapa">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Card 1 -->
+            <div class="group bg-off-white p-10 border border-gray-200 relative overflow-hidden transition-all hover:shadow-2xl reveal">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-navy to-gold transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                <div class="w-16 h-16 bg-navy flex items-center justify-center text-white text-2xl mb-6 shadow-xl">
+                    <i class="fas fa-police-box"></i>
+                </div>
+                <h3 class="font-heading text-3xl text-navy uppercase mb-2">Bimbel Polri</h3>
+                <span class="text-gold font-ui text-[10px] uppercase font-bold tracking-widest block mb-6 italic">Akpol • Bintara • Tamtama</span>
+                <ul class="space-y-4 mb-10">
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Pendampingan Psikotes Tingkat Pusat</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Pelatihan Jasmani Standard AKPOL</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Simulasi Akademik Berbasis CAT</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Cek Kesehatan Mandiri & Evaluasi</span>
+                    </li>
+                </ul>
+                <a href="https://wa.me/6285600923313" class="btn-primary w-full">Info Detail</a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="group bg-off-white p-10 border border-gray-200 relative overflow-hidden transition-all hover:shadow-2xl reveal" style="transition-delay: 200ms;">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-navy to-gold transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                <div class="w-16 h-16 bg-navy flex items-center justify-center text-white text-2xl mb-6 shadow-xl">
+                    <i class="fas fa-person-military-rifle"></i>
+                </div>
+                <h3 class="font-heading text-3xl text-navy uppercase mb-2">Bimbel TNI</h3>
+                <span class="text-gold font-ui text-[10px] uppercase font-bold tracking-widest block mb-6 italic">AD • AL • AU • Akmil</span>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 mb-10">
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Latihan TKO & TKA</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Samapta & Renang</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Psikometri TNI</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Mental Ideologi</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Materi Bahasa Inggris</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <div class="w-5 h-5 mt-1 rounded-full bg-gradient-to-r from-gold to-gold-light flex items-center justify-center text-navy text-[8px] flex-shrink-0">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-gray-700 font-body">Pendidikan Karakter</span>
+                    </li>
+                </ul>
+                <a href="https://wa.me/6285600923313" class="btn-primary w-full">Info Detail</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Grid -->
+    <section class="py-24 bg-navy relative overflow-hidden" id="layanan">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(200,168,75,0.08),transparent_50%)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-gold text-sm tracking-[0.3em] uppercase mb-4">Pilihan Program</h2>
+                <h3 class="font-heading text-white text-4xl uppercase">Kurikulum Terpadu Kami</h3>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 reveal">
+                <!-- Service Cards -->
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-star"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">AKMIL</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Akademi Militer</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-star"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">AKPOL</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Akademi Kepolisian</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-star"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">AAL</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Angkatan Laut</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-star"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">AAU</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Angkatan Udara</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-id-badge"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">BINTARA POLRI</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">PTU & Kompetensi Khusus</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-id-badge"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">BINTARA TNI</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">AD • AL • AU</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-id-card"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">TAMTAMA POLRI</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Brimob & Polair</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-id-card"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">TAMTAMA TNI</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Reguler & Khusus</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-graduation-cap"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">PA PK TNI</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Perwira Prajurit Karier</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-graduation-cap"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">SIPSS</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Sumber Sarjana Polri</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-user-tie"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">IPDN</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Sekolah Kedinasan</p>
+                </div>
+                <div class="service-card border border-gold/20 bg-white/5 p-6 transition-all duration-300">
+                    <div class="text-gold mb-4 text-2xl"><i class="fas fa-building-columns"></i></div>
+                    <h4 class="font-heading text-white uppercase text-lg mb-2">STIN</h4>
+                    <p class="text-white/40 font-ui text-[10px] leading-relaxed uppercase tracking-tighter">Sekolah Intelejen</p>
+                </div>
+                <div class="service-card border-2 border-dashed border-gold/30 bg-gold/5 p-6 flex flex-col justify-center items-center text-center col-span-2 md:col-span-1">
+                    <div class="text-gold mb-2 text-2xl"><i class="fas fa-plus"></i></div>
+                    <h4 class="font-heading text-gold uppercase text-lg">Program Lain</h4>
+                    <p class="text-white/60 font-ui text-[10px] uppercase">Custom Training</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center reveal">
+                <a href="https://wa.me/6285600923313" class="btn-primary px-12 py-4">Tanya Admin</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wilayah Table -->
+    <section class="py-24 bg-white" id="wilayah">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-gold text-sm tracking-[0.3em] uppercase mb-4">Sebaran Nasional</h2>
+                <h3 class="font-heading text-navy text-4xl uppercase">Lokasi Cabang 38 Provinsi</h3>
+            </div>
+
+            <div class="bg-white shadow-2xl rounded-xl overflow-hidden border border-gray-100 reveal">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-navy text-white font-heading uppercase text-sm tracking-widest">
+                            <tr>
+                                <th class="px-6 py-5">No</th>
+                                <th class="px-6 py-5">Provinsi</th>
+                                <th class="px-6 py-5">Kota Utama</th>
+                                <th class="px-6 py-5">Cabang Terdekat</th>
+                                <th class="px-6 py-5">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-ui text-sm divide-y divide-gray-100">
+                            <tr class="hover:bg-gold/5 bg-gray-50/50">
+                                <td class="px-6 py-4 font-bold">01</td>
+                                <td class="px-6 py-4">DKI Jakarta</td>
+                                <td class="px-6 py-4">Jakarta Pusat</td>
+                                <td class="px-6 py-4 text-gold font-bold">Kwitang (Pusat) <span class="ml-2 bg-navy text-[8px] text-white px-2 py-0.5 rounded">PUSAT</span></td>
+                                <td class="px-6 py-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Tersedia</span></td>
+                            </tr>
+                            <tr class="hover:bg-gold/5">
+                                <td class="px-6 py-4 font-bold">02</td>
+                                <td class="px-6 py-4">Jawa Barat</td>
+                                <td class="px-6 py-4">Bandung</td>
+                                <td class="px-6 py-4 text-gold font-bold">Bandung Kota</td>
+                                <td class="px-6 py-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Tersedia</span></td>
+                            </tr>
+                            <tr class="hover:bg-gold/5">
+                                <td class="px-6 py-4 font-bold">03</td>
+                                <td class="px-6 py-4">Jawa Timur</td>
+                                <td class="px-6 py-4">Surabaya</td>
+                                <td class="px-6 py-4 text-gold font-bold">Surabaya Gubeng</td>
+                                <td class="px-6 py-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Tersedia</span></td>
+                            </tr>
+                            <tr class="hover:bg-gold/5">
+                                <td class="px-6 py-4 font-bold">04</td>
+                                <td class="px-6 py-4">Sumatera Utara</td>
+                                <td class="px-6 py-4">Medan</td>
+                                <td class="px-6 py-4 text-gold font-bold">Medan Baru</td>
+                                <td class="px-6 py-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Tersedia</span></td>
+                            </tr>
+                            <tr class="hover:bg-gold/5">
+                                <td class="px-6 py-4 font-bold">05</td>
+                                <td class="px-6 py-4">Sulawesi Selatan</td>
+                                <td class="px-6 py-4">Makassar</td>
+                                <td class="px-6 py-4 text-gold font-bold">Makassar Panakkukang</td>
+                                <td class="px-6 py-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Tersedia</span></td>
+                            </tr>
+                            <tr class="hover:bg-gold/5">
+                                <td class="px-6 py-4 font-bold">...</td>
+                                <td class="px-6 py-4" colspan="2">Provinsi lainnya (Total 38 Provinsi)</td>
+                                <td class="px-6 py-4 text-gold font-bold">Cabang Area</td>
+                                <td class="px-6 py-4"><span class="bg-gold-pale text-gold px-3 py-1 rounded-full text-[10px] font-bold uppercase">Segera</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center reveal">
+                <p class="text-gray-500 font-body mb-6">Belum menemukan cabang di kotamu?</p>
+                <a href="https://wa.me/6285600923313" class="btn-primary">Cek Lokasi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="py-24 bg-off-white">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 h-[600px] reveal">
+                <div class="md:col-span-2 bg-gradient-to-tr from-navy to-navy-light relative group overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-20"><i class="fas fa-image text-8xl text-white"></i></div>
+                    <div class="absolute inset-0 bg-navy/80 flex items-end p-8 translate-y-full group-hover:translate-y-0 transition-transform">
+                        <div>
+                            <h5 class="text-gold font-heading text-2xl uppercase">Pelatihan Fisik</h5>
+                            <p class="text-white/60 font-body text-sm">Samapta Terpadu di Lapangan Pusdik.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-gold to-gold-light relative group overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-30"><i class="fas fa-image text-6xl text-navy"></i></div>
+                    <div class="absolute inset-0 bg-navy/80 flex items-end p-8 translate-y-full group-hover:translate-y-0 transition-transform">
+                        <p class="text-gold font-heading uppercase text-xl">Simulasi CAT</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-navy-mid to-navy relative group overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-20"><i class="fas fa-image text-6xl text-white"></i></div>
+                    <div class="absolute inset-0 bg-navy/80 flex items-end p-8 translate-y-full group-hover:translate-y-0 transition-transform">
+                        <p class="text-gold font-heading uppercase text-xl">Psikotes</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-gray-200 to-gray-400 relative group overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-40"><i class="fas fa-image text-6xl text-navy"></i></div>
+                    <div class="absolute inset-0 bg-navy/80 flex items-end p-8 translate-y-full group-hover:translate-y-0 transition-transform">
+                        <p class="text-gold font-heading uppercase text-xl">Wawancara MI</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-tr from-navy to-gold/20 relative group overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-20"><i class="fas fa-image text-6xl text-white"></i></div>
+                    <div class="absolute inset-0 bg-navy/80 flex items-end p-8 translate-y-full group-hover:translate-y-0 transition-transform">
+                        <p class="text-gold font-heading uppercase text-xl">Medical Checkup</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a href="#" class="btn-primary">Lihat Galeri</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="py-24 bg-navy relative" id="testimoni">
+        <div class="absolute inset-0 opacity-5 pointer-events-none">
+            <svg width="100%" height="100%"><pattern id="pattern-hex" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 0 L50 14.43 L50 43.3 L25 57.74 L0 43.3 L0 14.43 Z" fill="none" stroke="white" stroke-width="1"/></pattern><rect width="100%" height="100%" fill="url(#pattern-hex)"/></svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-gold text-sm tracking-[0.3em] uppercase mb-4">Bukti Nyata</h2>
+                <h3 class="font-heading text-white text-4xl uppercase">Kisah Sukses Alumni</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 reveal">
+                <!-- Testi Card 1 -->
+                <div class="bg-white/5 border border-gold/20 p-8 relative">
+                    <span class="absolute top-4 right-4 text-6xl text-gold/10 font-display">"</span>
+                    <div class="flex text-gold mb-6 space-x-1">
+                        <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+                    </div>
+                    <p class="text-white/80 font-body mb-8 italic">"Materi yang diajarkan sangat akurat. Saya lolos AKPOL di percobaan pertama berkat bimbingan intensif dari tentor Bimbel Presisi."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-navy font-bold font-heading">RA</div>
+                        <div>
+                            <div class="text-white font-heading uppercase text-sm">Rama Aditya</div>
+                            <div class="text-gold font-ui text-[10px] uppercase">Taruna AKPOL 2024</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi Card 2 -->
+                <div class="bg-white/5 border border-gold/20 p-8 relative">
+                    <span class="absolute top-4 right-4 text-6xl text-gold/10 font-display">"</span>
+                    <div class="flex text-gold mb-6 space-x-1">
+                        <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+                    </div>
+                    <p class="text-white/80 font-body mb-8 italic">"Pelatihan fisiknya luar biasa. Dari yang awalnya tidak bisa pull-up sama sekali, akhirnya bisa dapat nilai 100 saat tes samapta."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-navy font-bold font-heading">DN</div>
+                        <div>
+                            <div class="text-white font-heading uppercase text-sm">Dina Nurhaliza</div>
+                            <div class="text-gold font-ui text-[10px] uppercase">Bintara POLRI 2023</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi Card 3 -->
+                <div class="bg-white/5 border border-gold/20 p-8 relative">
+                    <span class="absolute top-4 right-4 text-6xl text-gold/10 font-display">"</span>
+                    <div class="flex text-gold mb-6 space-x-1">
+                        <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+                    </div>
+                    <p class="text-white/80 font-body mb-8 italic">"Bimbingan Psikotesnya sangat membantu. Kita diajari logika berpikir bukan cuma menghafal soal. Terimakasih Bimbel Presisi!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-navy font-bold font-heading">FS</div>
+                        <div>
+                            <div class="text-white font-heading uppercase text-sm">Fahri Septian</div>
+                            <div class="text-gold font-ui text-[10px] uppercase">Taruna AKMIL 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#" class="btn-primary">Semua Alumni</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="bg-gold py-16">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-8 reveal">
+            <div>
+                <h2 class="font-heading text-navy text-4xl uppercase mb-2">Siap Melangkah Menuju Masa Depan?</h2>
+                <p class="text-navy/70 font-body text-lg">Pendaftaran gelombang terakhir akan segera ditutup. Amankan kursi Anda sekarang.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                <a href="https://wa.me/6285600923313" class="bg-navy text-gold font-ui font-bold uppercase tracking-widest px-8 py-4 hover:bg-navy-light transition-all text-center">Daftar</a>
+                <a href="https://wa.me/6285600923313" class="border-2 border-navy text-navy font-ui font-bold uppercase tracking-widest px-8 py-4 hover:bg-navy hover:text-gold transition-all text-center">Konsultasi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy pt-20 pb-10 text-white">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+            <!-- Brand -->
+            <div>
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-gold flex items-center justify-center text-navy font-bold">BP</div>
+                    <span class="font-heading text-xl uppercase">Bimbel <span class="text-gold">Presisi</span></span>
+                </div>
+                <p class="text-white/40 text-sm font-body leading-relaxed mb-6">
+                    Lembaga pendidikan dan pelatihan persiapan seleksi masuk TNI, POLRI, dan Sekolah Kedinasan terbaik di Indonesia.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-gold hover:text-navy transition-all"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-gold hover:text-navy transition-all"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-gold hover:text-navy transition-all"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Layanan -->
+            <div>
+                <h4 class="font-heading text-lg uppercase mb-6 border-b border-gold/30 pb-2 inline-block">Layanan Kami</h4>
+                <ul class="space-y-3 font-ui text-xs text-white/60">
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Persiapan AKMIL</a></li>
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Persiapan AKPOL</a></li>
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Bintara & Tamtama</a></li>
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Sekolah Kedinasan</a></li>
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Pelatihan Jasmani</a></li>
+                </ul>
+            </div>
+
+            <!-- Informasi -->
+            <div>
+                <h4 class="font-heading text-lg uppercase mb-6 border-b border-gold/30 pb-2 inline-block">Informasi</h4>
+                <ul class="space-y-3 font-ui text-xs text-white/60">
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Tentang Lembaga</a></li>
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Jadwal Seleksi</a></li>
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Blog & Artikel</a></li>
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Karir Pelatih</a></li>
+                    <li><a href="#" class="hover:text-gold transition-all flex items-center group"><span class="opacity-0 group-hover:opacity-100 mr-2 text-gold">›</span> Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+
+            <!-- Kontak -->
+            <div>
+                <h4 class="font-heading text-lg uppercase mb-6 border-b border-gold/30 pb-2 inline-block">Kontak</h4>
+                <ul class="space-y-4 font-ui text-xs text-white/60">
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-phone-alt text-gold mt-1"></i>
+                        <span>Hotline: +62 856-0092-3313</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-envelope text-gold mt-1"></i>
+                        <span>Email: admin@presisi.id</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-clock text-gold mt-1"></i>
+                        <span>Senin - Sabtu: 08:00 - 17:00</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-balance-scale text-gold mt-1"></i>
+                        <span>PT. Pendidikan Indonesia Presisi</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-white/5 pt-8 text-center">
+            <p class="text-white/20 font-ui text-[10px] uppercase tracking-widest">
+                Copyright &copy; 2026 Bimbel TNI Polri - Presisi Training Center. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-24 right-6 w-12 h-12 bg-gold text-navy rounded-full shadow-2xl items-center justify-center hidden z-40 hover:bg-gold-light transition-all">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Floating WA -->
+    <a href="https://wa.me/6285600923313" class="wa-float fixed bottom-6 right-6 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl z-40">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Reveal animation on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Back to top logic
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                backToTop.classList.remove('hidden');
+                backToTop.classList.add('flex');
+            } else {
+                backToTop.classList.add('hidden');
+                backToTop.classList.remove('flex');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Sticky Nav logic
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                nav.classList.add('bg-navy-mid');
+            } else {
+                nav.classList.remove('bg-navy-mid');
+            }
+        });
+    </script>
+</body>
+</html>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sticky = document.getElementById('sticky-cta');
+window.addEventListener('scroll', () => {
+  window.scrollY > 500 ? sticky?.classList.remove('hidden-cta') : sticky?.classList.add('hidden-cta');
+});
+
+// Smooth scroll untuk anchor
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Private</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #059669;
+  --accent: #10b981;
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); overflow-x: hidden; color: #1e293b; line-height: 1.6; }
+
+/* FIX: AUTO CONTRAST UTILITIES */
+.bg-slate-900, .bg-gray-900, .bg-black, .bg-indigo-950 { color: #f8fafc !important; }
+.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, 
+.bg-gray-900 h1, .bg-gray-900 h2, .bg-gray-900 h3, 
+.bg-black h1, .bg-black h2, .bg-black h3 { color: #ffffff !important; }
+.bg-slate-900 p, .bg-gray-900 p, .bg-black p { color: #cbd5e1 !important; }
+
+/* PREMIUM BUTTON DESIGN */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white !important;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  padding: 1.25rem 2.5rem;
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px -5px color-mix(in srgb, var(--primary), transparent 50%);
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--primary), transparent 40%);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pricing-card { border: 2px solid var(--primary); }
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+#sticky-cta.hidden-cta { transform: translateY(100px); opacity: 0; pointer-events: none; }
+#sticky-cta { transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: fixed; bottom: 1.5rem; left: 1rem; right: 1rem; z-index: 50; }
+@media (min-width: 768px) { #sticky-cta { width: 400px; left: auto; right: 2rem; } }
+</style>
+</head>
+<body class="bg-slate-50">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Privat Terdekat - Bimbingan Belajar Terpercaya SD SMP SMA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e293b', // Navy
+                        accent: '#f59e0b',  // Orange/Gold
+                        'accent-light': '#fef3c7',
+                        'text-dark': '#334155',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; color: #334155; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .btn-primary { 
+            @apply bg-slate-900 text-white px-8 py-4 rounded-full font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-slate-500/50 scale-100 hover:scale-105 active:scale-95;
+        }
+        .btn-accent { 
+            @apply bg-amber-500 text-slate-900 px-8 py-4 rounded-full font-bold hover:bg-amber-400 transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-amber-500/50 scale-100 hover:scale-105 active:scale-95;
+        }
+        .hero-shape { position: absolute; z-index: -1; filter: blur(80px); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .hidden-cta { transform: translateY(100px); transition: all 0.5s ease; }
+        .show-cta { transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-slate-50 overflow-x-hidden">
+
+    <!-- TOP BAR -->
+    <div class="bg-slate-900 text-slate-100 py-2 px-4 text-xs md:text-sm border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/6281234567890" class="flex items-center gap-1 hover:text-amber-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    081234567890
+                </a>
+                <a href="mailto:info@lesprivatterdekat.web.id" class="flex items-center gap-1 hover:text-amber-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    info@lesprivatterdekat.web.id
+                </a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span>📍 30+ Kota di Indonesia</span>
+                <span class="hidden md:inline">|</span>
+                <span>⭐ Kepuasan >90%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-900 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold text-xl">LP</div>
+                <div>
+                    <div class="font-extrabold text-slate-900 leading-none text-lg">Les Privat Terdekat</div>
+                    <div class="text-[10px] text-slate-500 font-medium uppercase tracking-tighter">PT. Pendidikan Abdi Negara</div>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#" class="hover:text-slate-900 transition-colors">Les Privat SMA</a>
+                <a href="#" class="hover:text-slate-900 transition-colors">Les Privat SMP</a>
+                <div class="group relative cursor-pointer flex items-center gap-1">
+                    Tentang <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-xl rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2 border border-slate-100">
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50 rounded-lg">Promosi</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50 rounded-lg">Cabang</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50 rounded-lg">Artikel</a>
+                    </div>
+                </div>
+                <div class="group relative cursor-pointer flex items-center gap-1">
+                    Karir <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-xl rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2 border border-slate-100">
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50 rounded-lg">Tim</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50 rounded-lg">Magang</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50 rounded-lg">Tentor</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header Buttons -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="https://wa.me/6281234567890" class="text-slate-900 font-bold text-sm flex items-center gap-2 px-4 py-2 hover:bg-slate-100 rounded-full transition-all">
+                    Hubungi Kami
+                </a>
+                <a href="https://wa.me/6281234567890" class="bg-slate-900 text-white px-6 py-2.5 rounded-full font-bold text-sm hover:bg-slate-800 transition-all">
+                    Daftar
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="lg:hidden p-2" id="mobile-menu-btn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Placeholder (Hidden by default) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 p-4 space-y-4">
+            <a href="#" class="block font-bold">Les Privat SMA</a>
+            <a href="#" class="block font-bold">Les Privat SMP</a>
+            <a href="https://wa.me/6281234567890" class="block bg-slate-900 text-white p-3 text-center rounded-xl font-bold">Daftar Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-12 pb-24 px-4 overflow-hidden bg-slate-900 text-white">
+        <!-- Decorative Shapes -->
+        <div class="hero-shape w-96 h-96 bg-amber-500 top-[-10%] right-[-10%] rounded-full opacity-20"></div>
+        <div class="hero-shape w-80 h-80 bg-blue-500 bottom-[-10%] left-[-10%] rounded-full opacity-10"></div>
+
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2 reveal">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-amber-400 text-sm font-semibold mb-6">
+                    <span class="text-base">⭐</span> Anak Perusahaan PT. Pendidikan Abdi Negara
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                    Les Privat <span class="text-amber-500 italic">Terpercaya</span> untuk Putra-Putri Anda
+                </h1>
+                <p class="text-slate-300 text-lg md:text-xl mb-8 leading-relaxed">
+                    Les Privat Terdekat hadir di 30+ kota di Indonesia, memberikan pelayanan ekstra dengan kepuasan orang tua dan siswa di atas 90%.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="https://wa.me/6281234567890" class="btn-accent">
+                        Konsultasi
+                    </a>
+                    <a href="#services" class="px-8 py-4 rounded-full border-2 border-white/30 font-bold hover:bg-white/10 transition-all text-center">
+                        Pelajari Lanjut →
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-t border-white/10">
+                    <div>
+                        <div class="text-3xl font-bold text-amber-500">30+</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Kota</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-amber-500">10K+</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Total Siswa</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-amber-500">90%+</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Kepuasan</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-amber-500">2019</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Berdiri Sejak</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 grid grid-cols-1 md:grid-cols-2 gap-4 reveal" style="transition-delay: 200ms;">
+                <!-- Feature Cards -->
+                <div class="bg-white p-6 rounded-2xl shadow-xl transform rotate-1 hover:rotate-0 transition-transform">
+                    <div class="text-3xl mb-3">📚</div>
+                    <h3 class="text-slate-900 font-bold mb-1">Garansi 100%</h3>
+                    <p class="text-slate-500 text-sm">Jaminan kualitas pembelajaran terbaik</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-xl transform -rotate-1 hover:rotate-0 transition-transform md:mt-8">
+                    <div class="text-3xl mb-3">🎯</div>
+                    <h3 class="text-slate-900 font-bold mb-1">Fleksibel</h3>
+                    <p class="text-slate-500 text-sm">Online & offline sesuai kebutuhan</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-xl transform -rotate-2 hover:rotate-0 transition-transform">
+                    <div class="text-3xl mb-3">⭐</div>
+                    <h3 class="text-slate-900 font-bold mb-1">Tentor Ahli</h3>
+                    <p class="text-slate-500 text-sm">Dipilih secara ketat & profesional</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-xl transform rotate-2 hover:rotate-0 transition-transform md:mt-8">
+                    <div class="text-3xl mb-3">🏢</div>
+                    <h3 class="text-slate-900 font-bold mb-1">Resmi PT</h3>
+                    <p class="text-slate-500 text-sm">Terjamin resmi bukan perorangan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="text-amber-500 font-bold tracking-widest uppercase text-sm">Layanan Kami</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mt-2">
+                Layanan <span class="text-slate-500 italic">Les Privat Terdekat</span>
+            </h2>
+            <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Tersedia berbagai pilihan program les privat berkualitas untuk semua jenjang pendidikan putra-putri Anda.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            <!-- SD -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-amber-200 shadow-sm hover:shadow-xl transition-all group reveal">
+                <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform">🎒</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Les Privat SD</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Program belajar menyenangkan untuk siswa SD, membangun fondasi yang kuat.</p>
+            </div>
+            <!-- SMP -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-amber-200 shadow-sm hover:shadow-xl transition-all group reveal" style="transition-delay: 100ms;">
+                <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform">📖</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Les Privat SMP</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Penguatan materi dan persiapan ujian untuk siswa tingkat SMP.</p>
+            </div>
+            <!-- SMA -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-amber-200 shadow-sm hover:shadow-xl transition-all group reveal" style="transition-delay: 200ms;">
+                <div class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform">🎓</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Les Privat SMA</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Persiapan UTBK, ujian nasional, dan masuk perguruan tinggi impian.</p>
+            </div>
+            <!-- UMUM -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-amber-200 shadow-sm hover:shadow-xl transition-all group reveal" style="transition-delay: 300ms;">
+                <div class="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform">💼</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Les Privat Umum</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Program kebutuhan khusus: bahasa, komputer, dan keterampilan lainnya.</p>
+            </div>
+            <!-- ONLINE -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-amber-200 shadow-sm hover:shadow-xl transition-all group reveal" style="transition-delay: 400ms;">
+                <div class="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform">💻</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Les Online</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Belajar dari rumah dengan tentor profesional via video call interaktif.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE SECTION -->
+    <section class="py-24 px-4 bg-slate-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-amber-500 font-bold tracking-widest uppercase text-sm">Keunggulan Kami</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mt-2">
+                    Mengapa Harus <span class="text-amber-500 italic">Memilih</span> Kami?
+                </h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Kami hadir dengan layanan terbaik yang dirancang khusus untuk kebutuhan belajar putra-putri Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="relative bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-all reveal">
+                    <div class="text-6xl font-black text-slate-100 absolute top-4 right-6 leading-none select-none">1</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 relative z-10">Garansi 100%</h3>
+                    <p class="text-slate-500 text-sm relative z-10">Jika tidak puas, kami siap memberikan ganti solusi terbaik untuk siswa Anda secara cepat.</p>
+                </div>
+                <div class="relative bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-all reveal" style="transition-delay: 100ms;">
+                    <div class="text-6xl font-black text-slate-100 absolute top-4 right-6 leading-none select-none">2</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 relative z-10">Pembayaran Fleksibel</h3>
+                    <p class="text-slate-500 text-sm relative z-10">Tersedia berbagai opsi pembayaran yang mudah dan tidak memberatkan orang tua siswa.</p>
+                </div>
+                <div class="relative bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-all reveal" style="transition-delay: 200ms;">
+                    <div class="text-6xl font-black text-slate-100 absolute top-4 right-6 leading-none select-none">3</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 relative z-10">Jadwal Bebas</h3>
+                    <p class="text-slate-500 text-sm relative z-10">Jadwal bisa disesuaikan dengan waktu luang siswa, baik sesi online maupun offline.</p>
+                </div>
+                <div class="relative bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-all reveal" style="transition-delay: 300ms;">
+                    <div class="text-6xl font-black text-slate-100 absolute top-4 right-6 leading-none select-none">4</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 relative z-10">Layanan 24/7</h3>
+                    <p class="text-slate-500 text-sm relative z-10">Tim kami siap melayani konsultasi dan pertanyaan 7 hari seminggu tanpa hari libur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="py-24 px-4 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <span class="text-amber-400 font-bold tracking-widest uppercase text-sm">Kepercayaan Kami</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-2 mb-6 leading-tight">
+                    Mengapa Harus <span class="text-amber-500 italic">Percaya</span> Les Privat Terdekat?
+                </h2>
+                <p class="text-slate-400 mb-10">Rekam jejak yang panjang dan terukur menjadikan kami pilihan utama keluarga Indonesia di berbagai wilayah.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-6 h-6 rounded-full bg-amber-500 flex items-center justify-center shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <p class="text-slate-300"><span class="text-white font-bold">Group perusahaan berdiri sejak 2019</span> dengan pengalaman lebih dari 5 tahun di pendidikan.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-6 h-6 rounded-full bg-amber-500 flex items-center justify-center shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <p class="text-slate-300">Telah hadir di <span class="text-white font-bold">30+ Kota di Indonesia</span> dengan jaringan cabang yang terus berkembang.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-6 h-6 rounded-full bg-amber-500 flex items-center justify-center shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <p class="text-slate-300"><span class="text-white font-bold">Diliput 10+ media nasional</span> sebagai bukti nyata kredibilitas dan kualitas layanan kami.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-6 h-6 rounded-full bg-amber-500 flex items-center justify-center shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <p class="text-slate-300">Melayani <span class="text-white font-bold">hampir 10.000 Siswa</span> di seluruh Indonesia dari berbagai jenjang pendidikan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 reveal" style="transition-delay: 200ms;">
+                <div class="bg-slate-800/50 border border-slate-700 p-8 rounded-3xl">
+                    <div class="flex gap-4 mb-4">
+                        <div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <p class="text-slate-300">Memiliki <span class="text-white font-bold">aplikasi CBT terbaru</span> sebagai sistem evaluasi modern bagi siswa.</p>
+                    </div>
+                    <div class="flex gap-4 mb-4">
+                        <div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <p class="text-slate-300"><span class="text-white font-bold">Berdiri atas nama PT</span> (Pendidikan Abdi Negara), resmi, terstruktur, dan bertanggung jawab.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <p class="text-slate-300"><span class="text-white font-bold">Kerjasama 100+ Sekolah</span> untuk program pendidikan terpadu di seluruh Indonesia.</p>
+                    </div>
+                </div>
+                <div class="bg-amber-500 p-8 rounded-3xl text-slate-900">
+                    <div class="text-4xl font-black mb-2">90%+</div>
+                    <p class="font-bold text-lg mb-4">Tingkat Kepuasan Orang Tua & Siswa</p>
+                    <p class="text-sm opacity-80">Data survei internal tahun 2024 terhadap seluruh siswa aktif kami di seluruh Indonesia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="py-24 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-amber-500 font-bold tracking-widest uppercase text-sm">Galeri Kami</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mt-2">
+                    <span class="text-slate-500 italic">Sekilas</span> Galeri Kegiatan
+                </h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Momen berharga kegiatan belajar mengajar online & offline serta liputan media nasional kami.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+                <!-- Gallery Item 1-10 -->
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Kegiatan Offline</p>
+                    </div>
+                </div>
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal" style="transition-delay: 50ms;">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Kegiatan Online</p>
+                    </div>
+                </div>
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal" style="transition-delay: 100ms;">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Cabang Semarang</p>
+                    </div>
+                </div>
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal" style="transition-delay: 150ms;">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Media Nasional</p>
+                    </div>
+                </div>
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Cabang Jakarta</p>
+                    </div>
+                </div>
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Liputan TV</p>
+                    </div>
+                </div>
+                <!-- Repeating logic for others... -->
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Cabang Surabaya</p>
+                    </div>
+                </div>
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Kegiatan Offline</p>
+                    </div>
+                </div>
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Sesi Online</p>
+                    </div>
+                </div>
+                <div class="relative group aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer reveal">
+                    <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <p class="text-white text-xs font-bold">Kegiatan Offline</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 reveal">
+                <a href="#" class="px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-all text-sm">Galeri Online</a>
+                <a href="#" class="px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-all text-sm">Galeri Offline</a>
+                <a href="#" class="px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-all text-sm">Cabang</a>
+                <a href="#" class="btn-primary py-3 !px-8 text-sm">Lihat Semua</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-20 px-4 bg-slate-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-amber-500/5 opacity-50"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+            <span class="text-amber-400 font-bold tracking-widest uppercase text-sm">Mulai Sekarang</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-4 mb-6">Siap Meningkatkan Prestasi Putra-Putri Anda? 🚀</h2>
+            <p class="text-slate-300 text-lg mb-10">Konsultasikan kebutuhan belajar anak Anda sekarang. Tim kami siap membantu 7 hari seminggu, tanpa libur!</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="https://wa.me/6281234567890" class="btn-accent w-full sm:w-auto">Chat Sekarang</a>
+                <a href="https://wa.me/6281234567890" class="px-8 py-4 rounded-full border-2 border-white/20 text-white font-bold hover:bg-white/10 transition-all w-full sm:w-auto">Daftar Privat</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 pt-20 pb-10 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <!-- Brand -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-white text-slate-950 w-10 h-10 rounded-lg flex items-center justify-center font-bold text-xl">LP</div>
+                    <div>
+                        <div class="font-extrabold text-white leading-none text-lg">Les Privat Terdekat</div>
+                    </div>
+                </div>
+                <p class="text-sm leading-relaxed mb-6">Les Privat Terdekat adalah perusahaan les privat SD-SMP-SMA terpercaya, anak perusahaan PT. Pendidikan Abdi Negara dengan jangkauan 30+ kota di Indonesia. Kepuasan orang tua dan siswa selalu di atas 90%.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition-all">IG</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition-all">FB</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition-all">YT</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition-all">TK</a>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h4 class="text-white font-bold mb-6">Layanan Kami</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Les Privat SD</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Les Privat SMP</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Les Privat SMA</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Les Privat Umum</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Les Privat Online</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Les Privat Offline</a></li>
+                </ul>
+            </div>
+
+            <!-- Navigation -->
+            <div>
+                <h4 class="text-white font-bold mb-6">Navigasi</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Tentang Kami</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Cabang Kami</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Promosi</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Artikel Terbaru</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Karir & Tentor</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition-colors">Portofolio</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h4 class="text-white font-bold mb-6">Hubungi Kami</h4>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3">
+                        <span class="text-amber-400 mt-1">📞</span>
+                        <span>081234567890</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-amber-400 mt-1">✉️</span>
+                        <span>info@lesprivatterdekat.web.id</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-amber-400 mt-1">📍</span>
+                        <span>Indonesia</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-amber-400 mt-1">🕐</span>
+                        <span>Pelayanan 24 Jam / 7 Hari</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+            <p>© 2026 Les Privat Terdekat. Anak perusahaan PT. Pendidikan Abdi Negara. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white">Kebijakan Privasi</a>
+                <a href="#" class="hover:text-white">Syarat & Ketentuan</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WA Button -->
+    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20informasi%20les%20privat" class="fixed bottom-6 right-6 z-[60] bg-[#25D366] text-white p-4 rounded-full shadow-2xl pulse-animation hover:scale-110 transition-transform">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412 0 6.556-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.29-4.461l.303.18c1.397.832 3.011 1.271 4.657 1.271 4.966 0 9.008-4.041 9.008-9.007 0-2.406-.937-4.667-2.639-6.368-1.701-1.702-3.961-2.64-6.368-2.64-4.967 0-9.008 4.041-9.008 9.007 0 1.83.56 3.619 1.617 5.111l.21.3-.99 3.618 3.7-.971zM17.13 15.334c-.32-.161-1.892-.934-2.185-1.041-.293-.108-.506-.161-.719.161-.213.321-.825 1.041-1.012 1.255-.187.214-.373.241-.693.079-.32-.161-1.353-.499-2.577-1.59-.951-.848-1.593-1.896-1.78-2.217-.187-.32-.02-.493.14-.654.145-.145.32-.375.48-.563.16-.188.213-.321.32-.536.107-.214.053-.402-.026-.563-.08-.161-.719-1.733-.986-2.376-.26-.625-.526-.54-.719-.55-.187-.01-.4-.011-.613-.011-.213 0-.56.08-.853.402-.293.321-1.12 1.097-1.12 2.678 0 1.58 1.147 3.107 1.306 3.321.16.214 2.257 3.447 5.467 4.832.763.33 1.359.527 1.823.674.767.243 1.463.209 2.015.127.615-.092 1.892-.773 2.158-1.52.267-.746.267-1.387.187-1.52-.08-.133-.293-.213-.613-.374z"/></svg>
+    </a>
+
+    <!-- Sticky Mobile CTA -->
+    <div id="sticky-cta" class="hidden-cta fixed bottom-0 left-0 right-0 z-[55] bg-white p-4 border-t border-slate-200 flex items-center justify-between gap-4 md:hidden">
+        <div class="leading-none">
+            <div class="text-xs text-slate-500 font-medium">Konsultasi Gratis</div>
+            <div class="text-lg font-bold text-slate-900">0812-3456-7890</div>
+        </div>
+        <a href="https://wa.me/6281234567890" class="btn-primary py-3 !px-6 text-sm">Daftar</a>
+    </div>
+
+    <script>
+        // Reveal animation on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Sticky CTA Logic
+        window.addEventListener('scroll', () => {
+            const stickyCta = document.getElementById('sticky-cta');
+            if (window.scrollY > 500) {
+                stickyCta.classList.add('show-cta');
+            } else {
+                stickyCta.classList.remove('show-cta');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sticky = document.getElementById('sticky-cta');
+window.addEventListener('scroll', () => {
+  window.scrollY > 500 ? sticky?.classList.remove('hidden-cta') : sticky?.classList.add('hidden-cta');
+});
+
+// Smooth scroll untuk anchor
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>

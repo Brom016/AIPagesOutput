@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Renang</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #059669;
+  --accent: #10b981;
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); overflow-x: hidden; color: #1e293b; line-height: 1.6; }
+
+/* FIX: AUTO CONTRAST UTILITIES */
+.bg-slate-900, .bg-gray-900, .bg-black, .bg-indigo-950 { color: #f8fafc !important; }
+.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, 
+.bg-gray-900 h1, .bg-gray-900 h2, .bg-gray-900 h3, 
+.bg-black h1, .bg-black h2, .bg-black h3 { color: #ffffff !important; }
+.bg-slate-900 p, .bg-gray-900 p, .bg-black p { color: #cbd5e1 !important; }
+
+/* PREMIUM BUTTON DESIGN */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white !important;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  padding: 1.25rem 2.5rem;
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px -5px color-mix(in srgb, var(--primary), transparent 50%);
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--primary), transparent 40%);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pricing-card { border: 2px solid var(--primary); }
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+#sticky-cta.hidden-cta { transform: translateY(100px); opacity: 0; pointer-events: none; }
+#sticky-cta { transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: fixed; bottom: 1.5rem; left: 1rem; right: 1rem; z-index: 50; }
+@media (min-width: 768px) { #sticky-cta { width: 400px; left: auto; right: 2rem; } }
+</style>
+</head>
+<body class="bg-slate-50">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Renang Terbaik - Kursus Renang Terpercaya & Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+        .bg-primary { background-color: #005F73; }
+        .text-primary { color: #005F73; }
+        .bg-accent { background-color: #FFD60A; }
+        .text-accent { color: #FFD60A; }
+        .bg-dark { background-color: #0A192F; }
+        .btn-primary { 
+            @apply bg-[#FFD60A] text-[#0A192F] font-bold px-8 py-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 hover:bg-yellow-400 inline-block text-center;
+        }
+        .reveal { transition: all 0.8s ease-out; opacity: 0; transform: translateY(20px); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .wave-container { position: relative; height: 100px; width: 100%; overflow: hidden; line-height: 0; }
+        .wave-container svg { position: relative; display: block; width: calc(100% + 1.3px); height: 100px; }
+        .hidden-cta { transform: translateY(100px); transition: all 0.5s ease; }
+        .show-cta { transform: translateY(0); }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        @keyframes bubble {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+        .bubble { position: absolute; background: rgba(255, 255, 255, 0.2); border-radius: 50%; pointer-events: none; animation: bubble 10s infinite linear; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- A. TOPBAR -->
+    <div class="bg-cyan-950 text-white py-2 px-4 text-xs md:text-sm font-medium">
+        <div class="container mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1">📞 0812-3456-7890</span>
+                <span class="hidden md:flex items-center gap-1">✉️ info@lesrenangterdekat.web.id</span>
+            </div>
+            <div class="flex items-center gap-1">📍 30+ Kota di Indonesia</div>
+        </div>
+    </div>
+
+    <!-- B. HEADER / NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#005F73] rounded-xl flex items-center justify-center text-xl shadow-inner">🏊</div>
+                <div>
+                    <h2 class="text-lg font-bold leading-none text-[#005F73]">Les Renang</h2>
+                    <p class="text-[10px] uppercase tracking-widest font-semibold text-slate-500">Terbaik & Terpercaya</p>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-700">
+                <a href="#" class="hover:text-primary transition">Beranda</a>
+                <div class="group relative cursor-pointer py-2">
+                    <span class="hover:text-primary transition flex items-center gap-1">Tentang ▾</span>
+                    <div class="absolute top-full left-0 bg-white shadow-xl border border-slate-100 rounded-lg py-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50">Promosi</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50">Cabang</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50">Artikel</a>
+                    </div>
+                </div>
+                <div class="group relative cursor-pointer py-2">
+                    <span class="hover:text-primary transition flex items-center gap-1">Karir ▾</span>
+                    <div class="absolute top-full left-0 bg-white shadow-xl border border-slate-100 rounded-lg py-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50">Tim Pelatih</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-slate-50">Magang</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20daftar%20les%20renang" class="bg-accent text-cyan-950 px-5 py-2.5 rounded-full font-bold text-sm hover:shadow-lg transition">💬 Daftar</a>
+                <button class="lg:hidden text-slate-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- C. HERO SECTION -->
+    <section class="relative bg-dark text-white pt-20 pb-32 overflow-hidden">
+        <!-- Bubbles Decorations -->
+        <div class="bubble w-4 h-4 left-1/4 bottom-0" style="animation-delay: 0s;"></div>
+        <div class="bubble w-8 h-8 left-1/2 bottom-0" style="animation-delay: 2s;"></div>
+        <div class="bubble w-6 h-6 left-3/4 bottom-0" style="animation-delay: 4s;"></div>
+        <div class="bubble w-12 h-12 left-10 bottom-0" style="animation-delay: 1s;"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-3/5 text-center lg:text-left">
+                    <span class="inline-block bg-primary/30 border border-primary text-cyan-300 px-4 py-1.5 rounded-full text-sm font-bold mb-6">🏆 #1 Les Renang Terpercaya Indonesia</span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                        Les Renang Terbaik <br>
+                        <span class="text-accent">Bersama Kami</span>
+                    </h1>
+                    <p class="text-slate-300 text-lg mb-8 max-w-2xl leading-relaxed">
+                        Bimbel renang terpercaya, anak perusahaan PT. Pendidikan Abdi Negara dengan jangkauan 30+ kota di Indonesia. Kami menjamin kepuasan pelanggan di atas 90%.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+                        <a href="https://wa.me/6281234567890" class="btn-primary w-full sm:w-auto">Daftar</a>
+                        <a href="#cabang" class="px-8 py-4 border-2 border-white/30 rounded-full font-bold hover:bg-white/10 transition w-full sm:w-auto text-center">📍 Cabang</a>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-8">
+                        <div><p class="text-accent text-2xl font-bold">30+</p><p class="text-xs text-slate-400">Kota Indonesia</p></div>
+                        <div><p class="text-accent text-2xl font-bold">1000+</p><p class="text-xs text-slate-400">Alumni Berhasil</p></div>
+                        <div><p class="text-accent text-2xl font-bold">90%+</p><p class="text-xs text-slate-400">Kepuasan</p></div>
+                        <div><p class="text-accent text-2xl font-bold">2019</p><p class="text-xs text-slate-400">Tahun Berdiri</p></div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-2/5 w-full">
+                    <div class="glass p-8 rounded-3xl relative">
+                        <div class="absolute -top-6 -right-6 bg-accent text-cyan-950 font-bold px-6 py-3 rounded-2xl shadow-xl transform rotate-12">✅ Garansi 100%</div>
+                        <div class="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center text-4xl mb-6">🏊‍♂️</div>
+                        <h3 class="text-2xl font-bold mb-4">Pelatih Profesional & Bersertifikat</h3>
+                        <p class="text-slate-300 mb-6">Siap membimbing Anda mulai dari pengenalan air, teknik dasar, hingga persiapan atlet mahir.</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 text-sm text-slate-200">
+                                <span class="text-accent">✔</span> Kurikulum Terstandarisasi
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-slate-200">
+                                <span class="text-accent">✔</span> Pendampingan Intensif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Transition -->
+        <div class="absolute bottom-0 left-0 w-full leading-none overflow-hidden">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-24 fill-slate-50">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- D. ABOUT SECTION -->
+    <section class="py-24 bg-slate-50 reveal">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative">
+                    <div class="w-full h-[500px] bg-slate-200 rounded-[2rem] flex items-center justify-center text-8xl shadow-inner border-4 border-white">🏫</div>
+                    <!-- Floating Cards -->
+                    <div class="absolute -bottom-10 -right-4 bg-white p-6 rounded-2xl shadow-2xl border border-slate-100 flex items-center gap-4 animate-bounce">
+                        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold">✓</div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Legalitas Resmi</p>
+                            <p class="font-bold text-slate-800 underline decoration-primary">PT. Pendidikan Abdi Negara</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <p class="text-primary font-bold tracking-widest text-sm uppercase mb-3">Tentang Les Renang Terbaik</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">Bimbel Masuk Renang Terpercaya di Indonesia</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Kami adalah bagian dari PT. Pendidikan Abdi Negara yang berdedikasi melahirkan perenang berkualitas. Dengan kurikulum teruji, kami hadir di 30+ kota untuk memastikan Anda mahir renang dengan cepat dan aman.</p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-primary/10 rounded-lg flex items-center justify-center text-2xl">🎯</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Fokus & Terstruktur</h4>
+                                <p class="text-slate-500 text-sm">Program belajar dari level dasar hingga persiapan seleksi TNI/Polri.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-primary/10 rounded-lg flex items-center justify-center text-2xl">🏆</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Berdiri di Bawah PT</h4>
+                                <p class="text-slate-500 text-sm">Bukan usaha perorangan, kami menjamin keamanan administrasi Anda.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-primary/10 rounded-lg flex items-center justify-center text-2xl">📱</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Aplikasi CBT Modern</h4>
+                                <p class="text-slate-500 text-sm">Sistem evaluasi modern untuk memantau progres perkembangan belajar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="text-primary font-bold flex items-center gap-2 hover:translate-x-2 transition-all">Selengkapnya →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E. SERVICES SECTION -->
+    <section class="py-24 bg-white relative reveal">
+        <div class="container mx-auto px-4 text-center mb-16">
+            <span class="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Layanan Kami</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Layanan Les Renang Terbaik</h2>
+            <p class="text-slate-500 max-w-2xl mx-auto">Program les renang yang dirancang khusus untuk berbagai rentang usia dan kebutuhan spesifik Anda.</p>
+        </div>
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Service Card 1 -->
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-2 group">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-sm group-hover:bg-primary transition">👶</div>
+                <h3 class="text-xl font-bold mb-3 text-slate-800">Les Renang Anak</h3>
+                <p class="text-slate-500 text-sm mb-6">Membangun kepercayaan diri di air sejak dini dengan metode fun learning.</p>
+                <span class="inline-block bg-cyan-100 text-cyan-700 px-3 py-1 rounded-md text-[10px] font-bold uppercase">Usia 3–12 Tahun</span>
+            </div>
+            <!-- Service Card 2 -->
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-2 group">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-sm group-hover:bg-primary transition">🧑</div>
+                <h3 class="text-xl font-bold mb-3 text-slate-800">Latihan Remaja</h3>
+                <p class="text-slate-500 text-sm mb-6">Peningkatan teknik dan stamina untuk prestasi yang lebih serius.</p>
+                <span class="inline-block bg-cyan-100 text-cyan-700 px-3 py-1 rounded-md text-[10px] font-bold uppercase">Usia 13–17 Tahun</span>
+            </div>
+            <!-- Service Card 3 -->
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-2 group">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-sm group-hover:bg-primary transition">⚓</div>
+                <h3 class="text-xl font-bold mb-3 text-slate-800">Tes TNI POLRI</h3>
+                <p class="text-slate-500 text-sm mb-6">Persiapan seleksi kedinasan dengan fokus teknik dan kecepatan standar resmi.</p>
+                <span class="inline-block bg-cyan-100 text-cyan-700 px-3 py-1 rounded-md text-[10px] font-bold uppercase">Khusus Seleksi</span>
+            </div>
+            <!-- Service Card 4 -->
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-2 group">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-sm group-hover:bg-primary transition">🌊</div>
+                <h3 class="text-xl font-bold mb-3 text-slate-800">Layanan Lainnya</h3>
+                <p class="text-slate-500 text-sm mb-6">Kelas dewasa, renang wisata, dan program privat khusus di lokasi Anda.</p>
+                <span class="inline-block bg-cyan-100 text-cyan-700 px-3 py-1 rounded-md text-[10px] font-bold uppercase">Hubungi Kami</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- F. WHY CHOOSE US -->
+    <section class="py-24 bg-dark text-white overflow-hidden reveal">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-accent font-bold tracking-widest text-sm uppercase">Keunggulan Kami</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-4">Mengapa Harus Memilih Kami?</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">🎯 Mengapa Harus Memilih?</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start">
+                            <span class="w-8 h-8 rounded-full bg-accent text-cyan-950 font-bold flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h4 class="font-bold text-xl">Garansi 100%</h4>
+                                <p class="text-slate-400">Kepuasan Anda prioritas kami. Kami berikan solusi terbaik tanpa syarat rumit.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span class="w-8 h-8 rounded-full bg-accent text-cyan-950 font-bold flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h4 class="font-bold text-xl">Pembelajaran Fleksibel</h4>
+                                <p class="text-slate-400">Jadwal bisa disesuaikan dengan kesibukan Anda: pagi, siang, atau sore.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span class="w-8 h-8 rounded-full bg-accent text-cyan-950 font-bold flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <h4 class="font-bold text-xl">Pelayanan Tanpa Libur</h4>
+                                <p class="text-slate-400">Tim kami melayani setiap hari, termasuk akhir pekan dan libur nasional.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span class="w-8 h-8 rounded-full bg-accent text-cyan-950 font-bold flex items-center justify-center shrink-0">4</span>
+                            <div>
+                                <h4 class="font-bold text-xl">Pelatih Berpengalaman</h4>
+                                <p class="text-slate-400">Instruktur tersertifikasi nasional dengan jam terbang tinggi di kolam renang.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center">
+                        <div class="text-3xl mb-2 text-accent">📅</div>
+                        <h5 class="font-bold mb-1">Sejak 2019</h5>
+                        <p class="text-xs text-slate-400">Pengalaman Matang</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center">
+                        <div class="text-3xl mb-2 text-accent">📍</div>
+                        <h5 class="font-bold mb-1">30+ Kota</h5>
+                        <p class="text-xs text-slate-400">Jangkauan Luas</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center">
+                        <div class="text-3xl mb-2 text-accent">📺</div>
+                        <h5 class="font-bold mb-1">10+ Media</h5>
+                        <p class="text-xs text-slate-400">Diliput Nasional</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center">
+                        <div class="text-3xl mb-2 text-accent">🎓</div>
+                        <h5 class="font-bold mb-1">1.000+ Alumni</h5>
+                        <p class="text-xs text-slate-400">Lulusan Sukses</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center">
+                        <div class="text-3xl mb-2 text-accent">📱</div>
+                        <h5 class="font-bold mb-1">App CBT</h5>
+                        <p class="text-xs text-slate-400">Teknologi Modern</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center">
+                        <div class="text-3xl mb-2 text-accent">🏛️</div>
+                        <h5 class="font-bold mb-1">Bentuk PT</h5>
+                        <p class="text-xs text-slate-400">Legalitas Resmi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. GALLERY SECTION -->
+    <section class="py-24 bg-slate-900 text-white reveal">
+        <div class="container mx-auto px-4 text-center mb-16">
+            <span class="bg-accent text-cyan-900 px-4 py-1 rounded-full text-xs font-bold uppercase mb-4 inline-block">Galeri</span>
+            <h2 class="text-3xl font-extrabold mb-4">Sekilas Kegiatan Kami</h2>
+            <p class="text-slate-400">Momen berharga saat latihan, liputan media, dan keceriaan alumni.</p>
+        </div>
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">🏊‍♂️ <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">🏅 <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">📸 <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">🌊 <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">🎽 <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">🏋️ <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">🎯 <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">⚓ <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">🏆 <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+                <div class="aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:scale-105 transition cursor-pointer border border-white/10 relative group">📰 <div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">🔍</div></div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 mt-12">
+                <a href="#" class="px-6 py-3 border border-white/20 rounded-full text-sm font-bold hover:bg-white/10">📸 Galeri Kegiatan</a>
+                <a href="#" class="px-6 py-3 border border-white/20 rounded-full text-sm font-bold hover:bg-white/10">📍 Cabang</a>
+                <a href="#" class="px-6 py-3 bg-accent text-cyan-950 rounded-full text-sm font-bold">🎥 Portofolio →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-24 bg-white reveal">
+        <div class="container mx-auto px-4 text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Investasi Belajar</h2>
+            <p class="text-slate-500">Pilih paket yang paling sesuai dengan target Anda.</p>
+        </div>
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 flex flex-col items-center">
+                <h3 class="text-xl font-bold mb-2">Paket Basic</h3>
+                <p class="text-primary text-4xl font-extrabold mb-6">4 Sesi</p>
+                <ul class="text-slate-600 mb-8 space-y-3 text-sm">
+                    <li>✓ 1 Bulan Pertemuan</li>
+                    <li>✓ Pelatih Profesional</li>
+                    <li>✓ Sertifikat Dasar</li>
+                </ul>
+                <a href="https://wa.me/6281234567890" class="btn-primary w-full">Daftar</a>
+            </div>
+            <div class="bg-cyan-900 p-8 rounded-3xl border-2 border-accent transform scale-105 shadow-2xl relative flex flex-col items-center pricing-card">
+                <div class="absolute -top-4 bg-accent text-cyan-950 text-[10px] font-bold px-4 py-1 rounded-full uppercase tracking-tighter">Paling Populer</div>
+                <h3 class="text-xl font-bold mb-2 text-white">Paket Premium</h3>
+                <p class="text-accent text-4xl font-extrabold mb-6">8 Sesi</p>
+                <ul class="text-slate-200 mb-8 space-y-3 text-sm">
+                    <li>✓ 2 Bulan Pertemuan</li>
+                    <li>✓ Pelatih Master</li>
+                    <li>✓ Modul Belajar CBT</li>
+                    <li>✓ Konsultasi Personal</li>
+                </ul>
+                <a href="https://wa.me/6281234567890" class="btn-primary w-full">Daftar</a>
+            </div>
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 flex flex-col items-center">
+                <h3 class="text-xl font-bold mb-2">Paket Intensif</h3>
+                <p class="text-primary text-4xl font-extrabold mb-6">12 Sesi</p>
+                <ul class="text-slate-600 mb-8 space-y-3 text-sm">
+                    <li>✓ Persiapan Khusus</li>
+                    <li>✓ Jadwal Fleksibel</li>
+                    <li>✓ Video Analisis Teknik</li>
+                </ul>
+                <a href="https://wa.me/6281234567890" class="btn-primary w-full">Daftar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- H. CTA SECTION -->
+    <section class="py-20 relative bg-primary overflow-hidden reveal">
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6">Siap Mulai Belajar Renang? 🏊‍♂️</h2>
+            <p class="text-cyan-100 text-lg mb-10 max-w-2xl mx-auto">Daftarkan diri sekarang dan rasakan perbedaan belajar bersama tim ahli Les Renang Terbaik!</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://wa.me/6281234567890" class="btn-primary text-lg px-10">Daftar Sekarang</a>
+                <a href="#" class="px-10 py-4 border-2 border-white/30 text-white rounded-full font-bold hover:bg-white/10 transition">Cari Lokasi</a>
+            </div>
+        </div>
+        <!-- Abstract Decoration -->
+        <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-cyan-400/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-800/40 rounded-full blur-3xl"></div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-24 bg-white reveal">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-3xl font-extrabold text-center mb-12">Sering Ditanyakan</h2>
+            <div class="space-y-4">
+                <details class="group border border-slate-200 rounded-2xl p-6 bg-slate-50">
+                    <summary class="list-none flex justify-between items-center cursor-pointer font-bold text-slate-800">
+                        Apakah bisa untuk yang belum pernah renang?
+                        <span class="group-open:rotate-180 transition">▼</span>
+                    </summary>
+                    <p class="mt-4 text-slate-600 text-sm">Sangat bisa! Mayoritas siswa kami memulai dari nol. Kami memiliki metode khusus untuk pemula agar tidak takut air.</p>
+                </details>
+                <details class="group border border-slate-200 rounded-2xl p-6 bg-slate-50">
+                    <summary class="list-none flex justify-between items-center cursor-pointer font-bold text-slate-800">
+                        Dimana lokasi latihan renangnya?
+                        <span class="group-open:rotate-180 transition">▼</span>
+                    </summary>
+                    <p class="mt-4 text-slate-600 text-sm">Kami bekerjasama dengan berbagai kolam renang di 30+ kota di Indonesia. Silakan hubungi admin untuk lokasi terdekat di kota Anda.</p>
+                </details>
+                <details class="group border border-slate-200 rounded-2xl p-6 bg-slate-50">
+                    <summary class="list-none flex justify-between items-center cursor-pointer font-bold text-slate-800">
+                        Berapa lama rata-rata sampai bisa?
+                        <span class="group-open:rotate-180 transition">▼</span>
+                    </summary>
+                    <p class="mt-4 text-slate-600 text-sm">Umumnya dalam 4-8 pertemuan siswa sudah bisa meluncur dan melakukan teknik dasar dengan benar.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- I. FOOTER -->
+    <footer class="bg-dark text-slate-400 pt-20 pb-10 border-t border-white/5">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-lg">🏊</div>
+                    <span class="text-white font-bold text-xl">Les Renang</span>
+                </div>
+                <p class="text-sm leading-relaxed mb-6">Bimbel renang terpercaya, anak perusahaan PT. Pendidikan Abdi Negara dengan jangkauan 30+ kota di Indonesia. Melayani dengan hati sejak 2019.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition">f</a>
+                    <a href="#" class="w-8 h-8 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition">ig</a>
+                    <a href="#" class="w-8 h-8 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition">yt</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Navigasi</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-white transition">🏠 Beranda</a></li>
+                    <li><a href="#" class="hover:text-white transition">ℹ️ Tentang Kami</a></li>
+                    <li><a href="#" class="hover:text-white transition">🎯 Promosi</a></li>
+                    <li><a href="#" class="hover:text-white transition">📍 Cabang</a></li>
+                    <li><a href="#" class="hover:text-white transition">📰 Artikel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Layanan</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-white transition">👥 Tim Pelatih</a></li>
+                    <li><a href="#" class="hover:text-white transition">🎓 Magang</a></li>
+                    <li><a href="#" class="hover:text-white transition">🏊 Daftar Pelatih</a></li>
+                    <li><a href="https://wa.me/6281234567890" class="hover:text-white transition">💬 Daftar Les</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Kontak</h4>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3"><span>📞</span> <div><p class="text-white font-semibold">WhatsApp</p><p>0812-3456-7890</p></div></li>
+                    <li class="flex items-start gap-3"><span>✉️</span> <div><p class="text-white font-semibold">Email</p><p>info@lesrenangterdekat.web.id</p></div></li>
+                    <li class="flex items-start gap-3"><span>📍</span> <div><p class="text-white font-semibold">Lokasi</p><p>30+ Kota di Indonesia</p></div></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+            <p>© 2026 Les Renang Terbaik — Anak Perusahaan PT. Pendidikan Abdi Negara. Seluruh hak dilindungi.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white">Privasi</a>
+                <a href="#" class="hover:text-white">Syarat & Ketentuan</a>
+                <a href="#" class="hover:text-white">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- J. FLOATING ELEMENTS -->
+    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20daftar%20les%20renang" class="fixed bottom-6 right-6 z-[60] bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all group">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+        <span class="absolute right-full mr-4 bg-white text-slate-800 px-4 py-2 rounded-lg font-bold text-sm whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition">Daftar Sekarang!</span>
+    </a>
+
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-24 right-6 z-50 bg-white border border-slate-200 text-slate-800 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-slate-100 transition">↑</button>
+
+    <!-- STICKY MOBILE CTA -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 w-full bg-white p-4 border-t border-slate-200 lg:hidden z-40 hidden-cta">
+        <a href="https://wa.me/6281234567890" class="btn-primary w-full py-3">Daftar</a>
+    </div>
+
+    <script>
+        // Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        const stickyCta = document.getElementById('sticky-cta');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => observer.observe(reveal));
+
+        // Sticky CTA logic
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                stickyCta.classList.add('show-cta');
+            } else {
+                stickyCta.classList.remove('show-cta');
+            }
+        });
+    </script>
+</body>
+</html>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sticky = document.getElementById('sticky-cta');
+window.addEventListener('scroll', () => {
+  window.scrollY > 500 ? sticky?.classList.remove('hidden-cta') : sticky?.classList.add('hidden-cta');
+});
+
+// Smooth scroll untuk anchor
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>

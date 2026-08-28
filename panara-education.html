@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panara Education</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #059669;
+  --accent: #10b981;
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); overflow-x: hidden; color: #1e293b; line-height: 1.6; }
+
+/* FIX: AUTO CONTRAST UTILITIES */
+.bg-slate-900, .bg-gray-900, .bg-black, .bg-indigo-950 { color: #f8fafc !important; }
+.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, 
+.bg-gray-900 h1, .bg-gray-900 h2, .bg-gray-900 h3, 
+.bg-black h1, .bg-black h2, .bg-black h3 { color: #ffffff !important; }
+.bg-slate-900 p, .bg-gray-900 p, .bg-black p { color: #cbd5e1 !important; }
+
+/* PREMIUM BUTTON DESIGN */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white !important;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  padding: 1.25rem 2.5rem;
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px -5px color-mix(in srgb, var(--primary), transparent 50%);
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--primary), transparent 40%);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pricing-card { border: 2px solid var(--primary); }
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+#sticky-cta.hidden-cta { transform: translateY(100px); opacity: 0; pointer-events: none; }
+#sticky-cta { transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: fixed; bottom: 1.5rem; left: 1rem; right: 1rem; z-index: 50; }
+@media (min-width: 768px) { #sticky-cta { width: 400px; left: auto; right: 2rem; } }
+</style>
+</head>
+<body class="bg-slate-50">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panara Education | Les Privat Terpercaya SD, SMP, SMA</title>
+    <meta name="description" content="Panara Education menghadirkan les privat terbaik di 30+ kota di Indonesia. Belajar fleksibel dengan tentor berpengalaman.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a6e2e',
+                        secondary: '#c0172a',
+                        lightGreen: '#e8f5eb',
+                        lightRed: '#fdecea',
+                        dark: '#0d1f12',
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .btn-primary {
+            @apply bg-[#1a6e2e] text-white px-8 py-4 rounded-full font-bold hover:bg-opacity-90 transition-all transform hover:scale-105 inline-block text-center shadow-lg;
+        }
+        .btn-secondary {
+            @apply bg-[#c0172a] text-white px-8 py-4 rounded-full font-bold hover:bg-opacity-90 transition-all transform hover:scale-105 inline-block text-center shadow-lg;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .hidden-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { transition: none; opacity: 1; transform: none; }
+            .floating { animation: none; }
+        }
+    </style>
+</head>
+<body class="font-body text-slate-800 bg-white overflow-x-hidden">
+
+    <!-- TOPBAR -->
+    <div class="bg-dark text-white py-2 px-4 text-xs md:text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1">📞 0812-3456-7890</span>
+                <span class="hidden md:inline">|</span>
+                <span class="flex items-center gap-1">✉️ info@panaraeducation.com</span>
+            </div>
+            <div class="flex gap-4 opacity-80">
+                <span>Instagram</span>
+                <span>Facebook</span>
+                <span>YouTube</span>
+                <span>TikTok</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <nav class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold font-heading">
+                <span class="text-primary">Panara</span><span class="text-secondary">Education</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8 font-semibold text-slate-600">
+                <a href="#" class="hover:text-primary transition">Les SMA</a>
+                <a href="#" class="hover:text-primary transition">Les SMP</a>
+                <div class="relative group">
+                    <button class="flex items-center gap-1 hover:text-primary">Tentang ▼</button>
+                    <div class="absolute top-full left-0 bg-white shadow-xl rounded-lg py-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all border border-slate-50">
+                        <a href="#" class="block px-4 py-2 hover:bg-lightGreen">Promosi</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-lightGreen">Cabang</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-lightGreen">Karir</a>
+                    </div>
+                </div>
+                <a href="#" class="hover:text-primary transition">Portofolio</a>
+                <a href="https://api.whatsapp.com/send/?phone=6281234567890&text=Halo%2C+saya+ingin+daftar+les+privat+Panara+Education" class="btn-primary !py-2 !px-6 !text-sm">Daftar</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="menu-btn" class="lg:hidden text-slate-800 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 p-4 space-y-4 shadow-lg">
+            <a href="#" class="block font-semibold">Les Privat SMA</a>
+            <a href="#" class="block font-semibold">Les Privat SMP</a>
+            <a href="#" class="block font-semibold">Tentang</a>
+            <a href="#" class="block font-semibold">Portofolio</a>
+            <a href="https://api.whatsapp.com/send/?phone=6281234567890&text=Halo%2C+saya+ingin+daftar+les+privat+Panara+Education" class="btn-primary w-full">Daftar</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="relative bg-gradient-to-br from-lightGreen via-white to-lightRed/30 pt-12 pb-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <span class="bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-bold inline-block mb-6 tracking-wide uppercase">
+                        Kepuasan Orang Tua & Siswa 90%+
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-heading font-extrabold leading-tight mb-6">
+                        Les Privat <span class="text-primary">Terpercaya</span> <br>
+                        untuk <span class="text-secondary">SD, SMP & SMA</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 max-w-lg">
+                        Panara Education hadir di 30+ kota di seluruh Indonesia. Belajar fleksibel, tentor berpengalaman, dan layanan belajar yang menyesuaikan kebutuhan siswa.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-12">
+                        <a href="https://api.whatsapp.com/send/?phone=6281234567890&text=Halo%2C+saya+ingin+daftar+les+privat+Panara+Education" class="btn-primary">Daftar</a>
+                        <a href="#about" class="border-2 border-slate-200 px-8 py-4 rounded-full font-bold hover:bg-slate-50 transition-all text-center">Pelajari Lebih</a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-t border-slate-200">
+                        <div>
+                            <div class="text-3xl font-heading font-bold text-primary">30+</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider">Kota</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-heading font-bold text-primary">10K+</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider">Siswa Aktif</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-heading font-bold text-primary">90%+</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider">Kepuasan</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-heading font-bold text-primary">5+</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wider">Tahun Berdiri</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="reveal relative lg:block">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl relative z-10 border border-slate-50">
+                        <h3 class="text-xl font-heading font-bold mb-6 text-center">Pilih Jenjang Belajar</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between p-4 rounded-xl bg-slate-50 text-slate-400 border border-slate-100">
+                                <span>TK</span> <span class="text-xs uppercase">Soon</span>
+                            </div>
+                            <div class="flex justify-between p-4 rounded-xl bg-primary text-white font-bold shadow-lg shadow-primary/20">
+                                <span>SD (Sekolah Dasar)</span> <span>✓</span>
+                            </div>
+                            <div class="flex justify-between p-4 rounded-xl bg-secondary text-white font-bold shadow-lg shadow-secondary/20">
+                                <span>SMP (Sekolah Menengah Pertama)</span> <span>✓</span>
+                            </div>
+                            <div class="flex justify-between p-4 rounded-xl bg-primary text-white font-bold shadow-lg shadow-primary/20">
+                                <span>SMA (Sekolah Menengah Atas)</span> <span>✓</span>
+                            </div>
+                            <div class="flex justify-between p-4 rounded-xl bg-slate-50 text-slate-600 border border-slate-100">
+                                <span>Umum</span> <span>✓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Cards -->
+                    <div class="absolute -top-6 -right-6 glass-card p-4 rounded-2xl shadow-xl floating z-20">
+                        <div class="text-primary font-bold">✓ Garansi 100%</div>
+                    </div>
+                    <div class="absolute top-1/2 -left-10 glass-card p-4 rounded-2xl shadow-xl floating z-20" style="animation-delay: 1s">
+                        <div class="text-secondary font-bold">⏰ Jadwal Fleksibel</div>
+                    </div>
+                    <div class="absolute -bottom-6 right-10 glass-card p-4 rounded-2xl shadow-xl floating z-20" style="animation-delay: 2s">
+                        <div class="text-primary font-bold">⭐ Tentor Berpengalaman</div>
+                    </div>
+                    
+                    <!-- Decorative Circle -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal relative h-[500px]">
+                    <div class="w-full h-full bg-slate-100 rounded-3xl overflow-hidden shadow-inner flex items-center justify-center border-4 border-white shadow-xl">
+                        <!-- Placeholder for visual depth -->
+                        <div class="text-slate-300 font-heading text-4xl">Panara Gallery</div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-secondary text-white p-6 rounded-2xl shadow-2xl">
+                        <div class="text-3xl font-heading font-extrabold">2019</div>
+                        <div class="text-sm font-bold opacity-80 uppercase tracking-widest">Berdiri Sejak</div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <span class="text-primary font-extrabold tracking-widest uppercase text-sm mb-4 block">Tentang Kami</span>
+                    <h2 class="text-4xl font-heading font-extrabold text-dark mb-6">Les Privat Terpercaya di 30+ Kota Indonesia</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Panara Education merupakan lembaga bimbingan belajar les privat profesional yang berfokus pada pengembangan prestasi akademik siswa mulai dari tingkat dasar hingga persiapan perguruan tinggi. Kami hadir memberikan solusi bagi orang tua yang menginginkan pendidikan terbaik dengan metode pembelajaran yang personal.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8 mb-10">
+                        <div class="flex items-center gap-3">
+                            <span class="text-primary">✔</span>
+                            <span class="font-bold">Kurikulum Sesuai Sekolah</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-primary">✔</span>
+                            <span class="font-bold">Tentor Berpengalaman</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-primary">✔</span>
+                            <span class="font-bold">Aplikasi CBT</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-primary">✔</span>
+                            <span class="font-bold">Berbadan Hukum PT</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-primary">✔</span>
+                            <span class="font-bold">Diliput Media</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-primary">✔</span>
+                            <span class="font-bold">Kerjasama Sekolah</span>
+                        </div>
+                    </div>
+
+                    <a href="https://api.whatsapp.com/send/?phone=6281234567890&text=Halo%2C+saya+ingin+daftar+les+privat+Panara+Education" class="btn-primary">Selengkapnya</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="py-24 bg-lightGreen/30">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 text-center mb-16 reveal">
+                <h2 class="text-4xl font-heading font-extrabold text-dark mb-4">Layanan Panara Education</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Program les privat eksklusif yang dirancang khusus untuk berbagai jenjang pendidikan guna mencapai target akademik maksimal.</p>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Card 1 -->
+                <div class="reveal bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-2 transition-all group">
+                    <div class="w-12 h-12 bg-primary/10 rounded-2xl mb-6 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        📚
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 block">Akademik</span>
+                    <h3 class="text-xl font-heading font-bold mb-3">Les Privat SD</h3>
+                    <p class="text-slate-500 text-sm mb-4">Pendampingan belajar untuk siswa kelas 1–6.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-2 transition-all group" style="transition-delay: 0.1s">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-2xl mb-6 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+                        📐
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-secondary mb-2 block">Akademik</span>
+                    <h3 class="text-xl font-heading font-bold mb-3">Les Privat SMP</h3>
+                    <p class="text-slate-500 text-sm mb-4">Fokus penguasaan materi untuk kelas 7–9.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="reveal bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-2 transition-all group" style="transition-delay: 0.2s">
+                    <div class="w-12 h-12 bg-primary/10 rounded-2xl mb-6 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        ⚛️
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-primary mb-2 block">Persiapan</span>
+                    <h3 class="text-xl font-heading font-bold mb-3">Les Privat SMA</h3>
+                    <p class="text-slate-500 text-sm mb-4">Strategi sukses UN & seleksi PTN (10–12).</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="reveal bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-2 transition-all group" style="transition-delay: 0.3s">
+                    <div class="w-12 h-12 bg-slate-100 rounded-2xl mb-6 flex items-center justify-center text-slate-800 group-hover:bg-slate-800 group-hover:text-white transition-colors">
+                        🌐
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2 block">Bahasa</span>
+                    <h3 class="text-xl font-heading font-bold mb-3">Les Privat Umum</h3>
+                    <p class="text-slate-500 text-sm mb-4">Program bahasa & keterampilan untuk semua usia.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="reveal bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-2 transition-all group" style="transition-delay: 0.4s">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-2xl mb-6 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+                        🏠
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-secondary mb-2 block">Home Visit</span>
+                    <h3 class="text-xl font-heading font-bold mb-3">Full House</h3>
+                    <p class="text-slate-500 text-sm mb-4">Layanan tentor datang langsung ke rumah Anda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 text-center mb-16 reveal">
+                <h2 class="text-4xl font-heading font-extrabold text-dark mb-4">Mengapa Harus Memilih Panara Education?</h2>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="reveal p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h4 class="font-bold text-lg mb-2">Garansi 100%</h4>
+                    <p class="text-sm text-slate-500">Jaminan kualitas belajar terbaik atau uang kembali.</p>
+                </div>
+                <div class="reveal p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center" style="transition-delay: 0.1s">
+                    <div class="text-4xl mb-4">💳</div>
+                    <h4 class="font-bold text-lg mb-2">Pembayaran Fleksibel</h4>
+                    <p class="text-sm text-slate-500">Opsi pembayaran yang mudah dan transparan.</p>
+                </div>
+                <div class="reveal p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center" style="transition-delay: 0.2s">
+                    <div class="text-4xl mb-4">⏳</div>
+                    <h4 class="font-bold text-lg mb-2">Pembelajaran Fleksibel</h4>
+                    <p class="text-sm text-slate-500">Atur waktu sesuai kebutuhan harian putra-putri Anda.</p>
+                </div>
+                <div class="reveal p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center" style="transition-delay: 0.3s">
+                    <div class="text-4xl mb-4">📞</div>
+                    <h4 class="font-bold text-lg mb-2">Pelayanan 7 Hari</h4>
+                    <p class="text-sm text-slate-500">Customer service sigap membantu setiap hari.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST SECTION -->
+        <section class="py-20 bg-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 md:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+                    <div class="reveal">
+                        <div class="text-5xl font-heading font-extrabold text-primary mb-2">2019</div>
+                        <div class="text-slate-400 uppercase text-xs tracking-widest font-bold">Berdiri Sejak</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.1s">
+                        <div class="text-5xl font-heading font-extrabold text-primary mb-2">30+</div>
+                        <div class="text-slate-400 uppercase text-xs tracking-widest font-bold">Kota Indonesia</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.2s">
+                        <div class="text-5xl font-heading font-extrabold text-primary mb-2">10.000</div>
+                        <div class="text-slate-400 uppercase text-xs tracking-widest font-bold">Siswa Aktif</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.3s">
+                        <div class="text-5xl font-heading font-extrabold text-primary mb-2">100+</div>
+                        <div class="text-slate-400 uppercase text-xs tracking-widest font-bold">Kerjasama Sekolah</div>
+                    </div>
+                </div>
+                <div class="mt-20 pt-10 border-t border-slate-800 flex flex-wrap justify-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all">
+                    <span class="font-bold text-xl font-heading">MEDIA PARTNER</span>
+                    <span class="font-bold text-xl font-heading">PT LEGAL</span>
+                    <span class="font-bold text-xl font-heading">APPS CBT</span>
+                    <span class="font-bold text-xl font-heading">ISO CERTIFIED</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 md:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-12 reveal">
+                    <div>
+                        <h2 class="text-4xl font-heading font-extrabold text-dark mb-4">Sekilas Galeri</h2>
+                        <p class="text-slate-600">Foto kegiatan belajar online, offline, dan cabang Panara Education.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="px-4 py-2 text-xs font-bold bg-lightGreen text-primary rounded-full">Online</button>
+                        <button class="px-4 py-2 text-xs font-bold bg-slate-100 rounded-full">Offline</button>
+                        <button class="px-4 py-2 text-xs font-bold bg-slate-100 rounded-full">Cabang</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 reveal">
+                    <div class="group relative aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer">
+                        <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-all flex items-center justify-center">
+                            <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity font-bold">Belajar Offline</span>
+                        </div>
+                    </div>
+                    <div class="group relative aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer">
+                        <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-all flex items-center justify-center">
+                            <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity font-bold">Sesi Online</span>
+                        </div>
+                    </div>
+                    <div class="group relative aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer">
+                        <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-all flex items-center justify-center">
+                            <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity font-bold">Cabang Jakarta</span>
+                        </div>
+                    </div>
+                    <div class="group relative aspect-square bg-slate-100 rounded-2xl overflow-hidden cursor-pointer">
+                        <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-all flex items-center justify-center">
+                            <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity font-bold">Kegiatan Guru</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center reveal">
+                    <a href="#" class="inline-block font-bold text-primary border-b-2 border-primary pb-1 hover:text-secondary hover:border-secondary transition">Lihat Semua Portofolio</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="py-24 bg-primary relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+            
+            <div class="max-w-4xl mx-auto px-4 text-center relative z-10 reveal">
+                <h2 class="text-3xl md:text-5xl font-heading font-extrabold text-white mb-8">Siap Mulai Belajar Bersama Panara Education?</h2>
+                <p class="text-white/80 text-lg mb-10">Daftarkan putra-putri Anda sekarang dan konsultasikan kebutuhan belajar dengan tim ahli pendidikan Panara Education.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="https://api.whatsapp.com/send/?phone=6281234567890&text=Halo%2C+saya+ingin+konsultasi+gratis+Panara+Education" class="bg-white text-primary px-10 py-5 rounded-full font-bold text-xl shadow-2xl hover:scale-105 transition-transform">Konsultasi Gratis</a>
+                    <a href="#services" class="bg-primary border-2 border-white/30 text-white px-10 py-5 rounded-full font-bold text-xl hover:bg-white/10 transition-all">Lihat Paket</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-50 pt-20 pb-10 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+            <div>
+                <div class="text-2xl font-bold font-heading mb-6">
+                    <span class="text-primary">Panara</span><span class="text-secondary">Education</span>
+                </div>
+                <p class="text-slate-500 mb-6 leading-relaxed">Lembaga bimbingan belajar privat profesional terbaik di Indonesia dengan sistem personal dan modern.</p>
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center hover:bg-primary hover:text-white transition cursor-pointer">Ig</div>
+                    <div class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center hover:bg-primary hover:text-white transition cursor-pointer">Fb</div>
+                    <div class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center hover:bg-primary hover:text-white transition cursor-pointer">Yt</div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-dark mb-6 uppercase text-sm tracking-widest">Layanan</h4>
+                <ul class="space-y-4 text-slate-500">
+                    <li><a href="#" class="hover:text-primary transition">Les Privat SD</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Les Privat SMP</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Les Privat SMA</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Les Privat Umum</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-dark mb-6 uppercase text-sm tracking-widest">Informasi</h4>
+                <ul class="space-y-4 text-slate-500">
+                    <li><a href="#" class="hover:text-primary transition">Tentang Kami</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Promosi</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Cabang</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Portofolio</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Karir</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-dark mb-6 uppercase text-sm tracking-widest">Kontak</h4>
+                <ul class="space-y-4 text-slate-500">
+                    <li>📞 0812-3456-7890</li>
+                    <li>✉️ info@panara.com</li>
+                    <li>📍 Seluruh Indonesia</li>
+                    <li>⏰ 08:00 - 21:00 WIB</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+            <div>© 2026 Panara Education. All Rights Reserved.</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-primary transition">Kebijakan Privasi</a>
+                <a href="#" class="hover:text-primary transition">Syarat & Ketentuan</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY CTA MOBILE -->
+    <div id="sticky-cta" class="hidden-cta lg:hidden bg-white border-t border-slate-100 p-3 shadow-[0_-5px_15px_rgba(0,0,0,0.1)] flex items-center gap-3">
+        <a href="https://api.whatsapp.com/send/?phone=6281234567890&text=Halo%2C+saya+ingin+daftar+les+privat+Panara+Education" class="btn-primary flex-1 !py-3">Daftar Sekarang</a>
+    </div>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://api.whatsapp.com/send/?phone=6281234567890&text=Halo%2C+saya+ingin+konsultasi+Panara+Education" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform animate-bounce group" style="animation-duration: 3s">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217s.231.001.332.005c.109.004.253-.041.397.303.145.346.491 1.197.534 1.284.044.087.073.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.101-.177.211-.077.382.1.172.443.731.952 1.185.656.584 1.21.765 1.382.852.173.087.274.072.376-.043.101-.116.433-.506.548-.68.116-.173.231-.144.39-.087.158.058 1.011.477 1.184.563.173.087.289.13.332.202.045.072.045.419-.099.824z"/></svg>
+        <div class="absolute right-full mr-4 bg-dark text-white text-xs px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap hidden md:block">Chat Kami!</div>
+    </a>
+
+    <script>
+        // Reveal Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Sticky CTA Toggle
+        const stickyCta = document.getElementById('sticky-cta');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                stickyCta.style.display = 'flex';
+            } else {
+                stickyCta.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sticky = document.getElementById('sticky-cta');
+window.addEventListener('scroll', () => {
+  window.scrollY > 500 ? sticky?.classList.remove('hidden-cta') : sticky?.classList.add('hidden-cta');
+});
+
+// Smooth scroll untuk anchor
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>

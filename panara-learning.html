@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panara Learning</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #059669;
+  --accent: #10b981;
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); overflow-x: hidden; color: #1e293b; line-height: 1.6; }
+
+/* FIX: AUTO CONTRAST UTILITIES */
+.bg-slate-900, .bg-gray-900, .bg-black, .bg-indigo-950 { color: #f8fafc !important; }
+.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, 
+.bg-gray-900 h1, .bg-gray-900 h2, .bg-gray-900 h3, 
+.bg-black h1, .bg-black h2, .bg-black h3 { color: #ffffff !important; }
+.bg-slate-900 p, .bg-gray-900 p, .bg-black p { color: #cbd5e1 !important; }
+
+/* PREMIUM BUTTON DESIGN */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white !important;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  padding: 1.25rem 2.5rem;
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px -5px color-mix(in srgb, var(--primary), transparent 50%);
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--primary), transparent 40%);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pricing-card { border: 2px solid var(--primary); }
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+#sticky-cta.hidden-cta { transform: translateY(100px); opacity: 0; pointer-events: none; }
+#sticky-cta { transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: fixed; bottom: 1.5rem; left: 1rem; right: 1rem; z-index: 50; }
+@media (min-width: 768px) { #sticky-cta { width: 400px; left: auto; right: 2rem; } }
+</style>
+</head>
+<body class="bg-slate-50">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panara Learning - Platform Pelatihan Kerja No. 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-main: #2d9e4f;
+            --green-dark: #1a5c2a;
+            --gold-main: #f0b429;
+            --gold-dark: #c88e00;
+            --text-main: #1e2d1f;
+            --white: #ffffff;
+            --font-heading: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+        }
+
+        .bg-green-main { background-color: var(--green-main); }
+        .bg-green-dark { background-color: var(--green-dark); }
+        .bg-gold-main { background-color: var(--gold-main); }
+        .bg-gold-dark { background-color: var(--gold-dark); }
+        
+        .text-green-main { color: var(--green-main); }
+        .text-gold-main { color: var(--gold-main); }
+        .text-white { color: var(--white); }
+
+        .btn-primary {
+            background-color: var(--gold-main);
+            color: var(--text-main);
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--green-dark);
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.1) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden-cta {
+            transform: translateY(100px);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .hidden-cta.show {
+            transform: translateY(0);
+        }
+
+        /* Dropdown Logic Mobile */
+        .mobile-dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-dropdown-content.active {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex flex-col">
+                <span class="text-xl font-extrabold text-green-main leading-tight tracking-tight uppercase">Panara Learning</span>
+                <span class="text-[10px] font-medium text-gray-500 uppercase tracking-widest">Upgrade Skill, Raih Karir</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden lg:flex items-center space-x-8 text-sm font-bold text-gray-700">
+                <li><a href="#" class="hover:text-green-main transition">Pelatihan Kerja</a></li>
+                <li><a href="#" class="hover:text-green-main transition">Info Magang</a></li>
+                
+                <!-- Dropdown Tentang -->
+                <li class="relative group">
+                    <button class="flex items-center hover:text-green-main transition">
+                        Tentang
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="absolute left-0 mt-2 w-48 bg-white border border-gray-100 shadow-xl rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                        <a href="#" class="block px-4 py-3 hover:bg-gray-50 text-gray-600 font-medium">Promosi</a>
+                        <a href="#" class="block px-4 py-3 hover:bg-gray-50 text-gray-600 font-medium">Cabang</a>
+                        <a href="#" class="block px-4 py-3 hover:bg-gray-50 text-gray-600 font-medium">Artikel</a>
+                    </div>
+                </li>
+
+                <!-- Dropdown Portofolio -->
+                <li class="relative group">
+                    <button class="flex items-center hover:text-green-main transition">
+                        Portofolio
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="absolute left-0 mt-2 w-48 bg-white border border-gray-100 shadow-xl rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                        <a href="#" class="block px-4 py-3 hover:bg-gray-50 text-gray-600 font-medium">Kegiatan Offline</a>
+                        <a href="#" class="block px-4 py-3 hover:bg-gray-50 text-gray-600 font-medium">Kegiatan Online</a>
+                    </div>
+                </li>
+
+                <!-- Header CTA Integrated -->
+                <li>
+                    <a href="https://wa.me/6285600923313" class="btn-primary py-2 px-6 text-sm">Daftar Sekarang</a>
+                </li>
+            </ul>
+
+            <!-- Hamburger -->
+            <button id="menu-toggle" class="lg:hidden text-gray-800">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 py-6 space-y-4 shadow-inner">
+            <a href="#" class="block font-bold text-gray-800">Pelatihan Kerja</a>
+            <a href="#" class="block font-bold text-gray-800">Info Magang</a>
+            
+            <div>
+                <button onclick="toggleAccordion('mob-tentang')" class="flex justify-between w-full font-bold text-gray-800">
+                    Tentang <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="mob-tentang" class="mobile-dropdown-content pl-4 space-y-2 pt-2">
+                    <a href="#" class="block py-1 text-gray-600">Promosi</a>
+                    <a href="#" class="block py-1 text-gray-600">Cabang</a>
+                    <a href="#" class="block py-1 text-gray-600">Artikel</a>
+                </div>
+            </div>
+
+            <div>
+                <button onclick="toggleAccordion('mob-portofolio')" class="flex justify-between w-full font-bold text-gray-800">
+                    Portofolio <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="mob-portofolio" class="mobile-dropdown-content pl-4 space-y-2 pt-2">
+                    <a href="#" class="block py-1 text-gray-600">Kegiatan Offline</a>
+                    <a href="#" class="block py-1 text-gray-600">Kegiatan Online</a>
+                </div>
+            </div>
+
+            <a href="https://wa.me/6285600923313" class="btn-primary w-full text-center">Daftar Sekarang</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 lg:pt-48 lg:pb-32 bg-green-main hero-pattern relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Hero Left -->
+                <div class="lg:w-3/5 text-white">
+                    <span class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm font-semibold mb-6 border border-white/30">
+                        Anak Perusahaan PT. Panara Indonesia
+                    </span>
+                    <h1 class="text-4xl lg:text-6xl leading-[1.1] mb-6">
+                        Kuasai Skill Kerja <br>
+                        Masa Depan & Bangun <br>
+                        <span class="text-gold-main italic">Karir Impianmu</span>
+                    </h1>
+                    <p class="text-lg lg:text-xl text-white/90 mb-10 max-w-2xl leading-relaxed">
+                        Platform pelatihan karir no. 1 untuk fresh graduate & pencari kerja. Belajar langsung dari praktisi industri dan siap disalurkan kerja.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <a href="#pricing" class="btn-primary px-10">Daftar Sekarang</a>
+                        <a href="https://wa.me/6285600923313" class="btn-outline text-center">Hubungi Kami</a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 border-t border-white/20 pt-8">
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-bold text-gold-main">10rb+</div>
+                            <div class="text-xs lg:text-sm text-white/70 uppercase tracking-wider">Alumni Sukses</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-bold text-gold-main">50+</div>
+                            <div class="text-xs lg:text-sm text-white/70 uppercase tracking-wider">Cabang Kota</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-bold text-gold-main">100%</div>
+                            <div class="text-xs lg:text-sm text-white/70 uppercase tracking-wider">Materi Praktis</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right (Cards) -->
+                <div class="lg:w-2/5 w-full">
+                    <div class="bg-white p-6 lg:p-8 rounded-2xl shadow-2xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                            <span class="w-8 h-8 bg-green-main rounded-lg flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                            </span>
+                            Program Terpopuler
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center p-3 bg-gray-50 rounded-xl border border-gray-100 hover:border-green-main transition cursor-default">
+                                <span class="text-xl mr-4">💼</span>
+                                <span class="font-bold text-gray-700">Admin Sales</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-xl border border-gray-100 hover:border-green-main transition cursor-default">
+                                <span class="text-xl mr-4">🚀</span>
+                                <span class="font-bold text-gray-700">Digital Marketing</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-xl border border-gray-100 hover:border-green-main transition cursor-default">
+                                <span class="text-xl mr-4">👥</span>
+                                <span class="font-bold text-gray-700">Human Resource (HRD)</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-xl border border-gray-100 hover:border-green-main transition cursor-default">
+                                <span class="text-xl mr-4">✍️</span>
+                                <span class="font-bold text-gray-700">Content Writer</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-xl border border-gray-100 hover:border-green-main transition cursor-default">
+                                <span class="text-xl mr-4">🎥</span>
+                                <span class="font-bold text-gray-700">Video Editor</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-xl border border-gray-100 hover:border-green-main transition cursor-default">
+                                <span class="text-xl mr-4">💻</span>
+                                <span class="font-bold text-gray-700">Web Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-white reveal">
+        <div class="container mx-auto px-4 text-center mb-16">
+            <h2 class="text-3xl lg:text-4xl mb-4">Mengapa Memilih Panara Learning?</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto">Kami memberikan lebih dari sekadar materi, tapi jalan pintas menuju karir profesional.</p>
+        </div>
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-gray-50 border-b-4 border-green-main shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-green-main/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-main" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h4 class="text-xl mb-3">Garansi Materi</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Materi selalu update sesuai kebutuhan industri terkini agar Anda siap kerja.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-gray-50 border-b-4 border-gold-main shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-gold-main/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-gold-main" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h4 class="text-xl mb-3">Pembayaran Fleksibel</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Tersedia berbagai pilihan cicilan dan paket harga yang ramah di kantong mahasiswa.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-gray-50 border-b-4 border-green-main shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-green-main/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-main" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h4 class="text-xl mb-3">Layanan Tanpa Libur</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Tim support kami siap membantu kendala belajar Anda setiap hari tanpa libur.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="p-8 rounded-2xl bg-gray-50 border-b-4 border-gold-main shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-gold-main/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-gold-main" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                    </div>
+                    <h4 class="text-xl mb-3">Mentoring Aktif</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Konsultasi langsung dengan mentor di grup diskusi eksklusif kapan saja.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Angka Kepercayaan -->
+    <section class="py-20 bg-green-dark text-white reveal">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-gold-main font-bold tracking-[0.2em] uppercase text-sm">Our Impact</span>
+                <h2 class="text-3xl lg:text-4xl mt-4">Angka yang Berbicara</h2>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-white/5 rounded-2xl border border-white/10">
+                    <div class="text-4xl lg:text-5xl font-extrabold text-gold-main mb-2">2018</div>
+                    <div class="text-gray-300 uppercase text-xs tracking-widest">Tahun Berdiri</div>
+                </div>
+                <div class="text-center p-8 bg-white/5 rounded-2xl border border-white/10">
+                    <div class="text-4xl lg:text-5xl font-extrabold text-gold-main mb-2">50+</div>
+                    <div class="text-gray-300 uppercase text-xs tracking-widest">Kota Operasional</div>
+                </div>
+                <div class="text-center p-8 bg-white/5 rounded-2xl border border-white/10">
+                    <div class="text-4xl lg:text-5xl font-extrabold text-gold-main mb-2">30+</div>
+                    <div class="text-gray-300 uppercase text-xs tracking-widest">Liputan Media</div>
+                </div>
+                <div class="text-center p-8 bg-white/5 rounded-2xl border border-white/10">
+                    <div class="text-4xl lg:text-5xl font-extrabold text-gold-main mb-2">10.000+</div>
+                    <div class="text-gray-300 uppercase text-xs tracking-widest">Jumlah Alumni</div>
+                </div>
+                <div class="text-center p-8 bg-white/5 rounded-2xl border border-white/10">
+                    <div class="text-4xl lg:text-5xl font-extrabold text-gold-main mb-2">500+</div>
+                    <div class="text-gray-300 uppercase text-xs tracking-widest">Sekolah Mitra</div>
+                </div>
+                <div class="text-center p-8 bg-white/5 rounded-2xl border border-white/10">
+                    <div class="text-4xl lg:text-5xl font-extrabold text-gold-main mb-2">RESMI</div>
+                    <div class="text-gray-300 uppercase text-xs tracking-widest">Berbadan Hukum PT</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Posisi -->
+    <section id="pricing" class="py-24 bg-gray-50 reveal">
+        <div class="container mx-auto px-4 text-center mb-16">
+            <h2 class="text-3xl lg:text-4xl mb-4">Pilih Program Karir Anda</h2>
+            <p class="text-gray-600">Investasi terbaik adalah untuk upgrade skill dirimu sendiri.</p>
+        </div>
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Program Card -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">💼</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Admin Sales</h3>
+                    <p class="text-gray-500 text-sm mb-6">Kuasai teknik closing, pengelolaan database pelanggan, dan CRM modern.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Daftar</a>
+                </div>
+                <!-- Card 2 -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">🎯</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Fundamental Skill</h3>
+                    <p class="text-gray-500 text-sm mb-6">Bangun pondasi karir mulai dari communication skill hingga problem solving.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Daftar</a>
+                </div>
+                <!-- Card 3 -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">🚀</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Digital Marketing</h3>
+                    <p class="text-gray-500 text-sm mb-6">Pelajari Ads, SEO, dan Social Media Strategy untuk meningkatkan sales.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Daftar</a>
+                </div>
+                <!-- Card 4 -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">👥</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Human Resource (HRD)</h3>
+                    <p class="text-gray-500 text-sm mb-6">Pahami rekrutmen, payroll, dan manajemen performa karyawan profesional.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Daftar</a>
+                </div>
+                <!-- Card 5 -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">✍️</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Content Writer</h3>
+                    <p class="text-gray-500 text-sm mb-6">Seni merangkai kata yang menjual dan SEO friendly untuk berbagai platform.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Daftar</a>
+                </div>
+                <!-- Card 6 -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">🎥</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Video Editor</h3>
+                    <p class="text-gray-500 text-sm mb-6">Kuasai Premiere, After Effects, dan storytelling visual untuk brand.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Daftar</a>
+                </div>
+                <!-- Card 7 -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">🎨</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Content Designer</h3>
+                    <p class="text-gray-500 text-sm mb-6">Belajar desain grafis kreatif untuk kebutuhan marketing dan branding.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Daftar</a>
+                </div>
+                <!-- Card 8 -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">💻</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Website Developer</h3>
+                    <p class="text-gray-500 text-sm mb-6">Membangun website responsif dan modern dari nol menggunakan kode.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Daftar</a>
+                </div>
+                <!-- Card 9 -->
+                <div class="pricing-card bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all border border-gray-100 group">
+                    <div class="w-12 h-12 bg-green-main/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-main transition-colors">
+                        <span class="text-2xl group-hover:scale-110 transition">✨</span>
+                    </div>
+                    <h3 class="text-xl mb-3">Dan Lainnya</h3>
+                    <p class="text-gray-500 text-sm mb-6">Konsultasikan kebutuhan skill Anda kepada tim ahli kami secara gratis.</p>
+                    <a href="https://wa.me/6285600923313" class="btn-primary w-full">Tanya</a>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/6285600923313" class="btn-primary px-12 py-4">Lihat Semua Program</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="py-24 bg-white reveal">
+        <div class="container mx-auto px-4 text-center mb-16">
+            <h2 class="text-3xl lg:text-4xl mb-4">Galeri Aktivitas Kami</h2>
+            <p class="text-gray-500">Melihat lebih dekat proses belajar-mengajar di Panara Learning.</p>
+        </div>
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-green-50 to-green-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-green-main hover:to-green-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">👨‍🏫</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Materi Inti</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-gold-50 to-gold-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-gold-main hover:to-gold-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🤝</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Networking</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-green-50 to-green-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-green-main hover:to-green-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">📝</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Ujian Akhir</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-gold-50 to-gold-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-gold-main hover:to-gold-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🏆</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Sertifikasi</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-green-50 to-green-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-green-main hover:to-green-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🏘️</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Cabang Baru</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-gold-50 to-gold-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-gold-main hover:to-gold-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">💻</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Sesi Online</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-green-50 to-green-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-green-main hover:to-green-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🏢</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Kunjungan Kantor</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-gold-50 to-gold-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-gold-main hover:to-gold-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🎭</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Workshop</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-green-50 to-green-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-green-main hover:to-green-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🎉</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Graduasi</span>
+                </div>
+                <div class="aspect-square rounded-xl bg-gradient-to-br from-gold-50 to-gold-100 flex flex-col items-center justify-center border border-gray-100 group hover:from-gold-main hover:to-gold-dark transition-all duration-300 cursor-pointer shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">📢</span>
+                    <span class="text-xs font-bold text-gray-600 group-hover:text-white">Gathering</span>
+                </div>
+            </div>
+            <div class="mt-12 flex flex-wrap justify-center gap-4">
+                <a href="#" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 rounded-full text-sm font-bold transition">Galeri Materi</a>
+                <a href="#" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 rounded-full text-sm font-bold transition">Galeri Kegiatan</a>
+                <a href="#" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 rounded-full text-sm font-bold transition">Cabang Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Requested Structure) -->
+    <section class="py-24 bg-gray-50 reveal">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl text-center mb-12">Pertanyaan Populer</h2>
+            <div class="space-y-4">
+                <div class="bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="toggleAccordion('faq1')">
+                    <div class="flex justify-between items-center font-bold text-lg">
+                        <span>Apakah pemula tanpa pengalaman bisa ikut?</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div id="faq1" class="mobile-dropdown-content mt-4 text-gray-600">
+                        Sangat bisa! Kurikulum kami dirancang dari level dasar (fundamental) hingga level mahir yang siap kerja.
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="toggleAccordion('faq2')">
+                    <div class="flex justify-between items-center font-bold text-lg">
+                        <span>Apakah ada sertifikat setelah lulus?</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div id="faq2" class="mobile-dropdown-content mt-4 text-gray-600">
+                        Ya, Anda akan mendapatkan sertifikat kelulusan resmi dari Panara Learning yang bisa digunakan untuk melamar kerja.
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="toggleAccordion('faq3')">
+                    <div class="flex justify-between items-center font-bold text-lg">
+                        <span>Bagaimana sistem belajarnya?</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div id="faq3" class="mobile-dropdown-content mt-4 text-gray-600">
+                        Kami menggunakan metode Hybrid (Online & Offline) dengan fokus 80% pada praktik langsung dan 20% teori.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Penutup -->
+    <section class="py-24 bg-green-main text-white reveal">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl lg:text-5xl mb-6">Siap Memulai Karir Impianmu?</h2>
+            <p class="text-lg lg:text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+                Jangan tunda lagi. Ribuan alumni telah sukses meraih karir mereka. Sekarang giliran Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/6285600923313" class="btn-primary px-12 py-4">Daftar Sekarang</a>
+                <a href="https://wa.me/6285600923313" class="bg-white text-green-dark px-12 py-4 rounded-lg font-bold hover:bg-gray-100 transition flex items-center justify-center">
+                    Tanya via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-dark pt-20 pb-10 text-white/70">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div>
+                    <div class="flex flex-col mb-6">
+                        <span class="text-2xl font-extrabold text-white leading-tight uppercase tracking-tight">Panara Learning</span>
+                        <span class="text-[10px] font-medium text-gold-main uppercase tracking-widest">Upgrade Skill, Raih Karir</span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">
+                        Panara Learning adalah platform edukasi karir profesional di bawah PT. Panara Indonesia yang berfokus pada pengembangan skill siap kerja.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold-main hover:text-green-dark transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold-main hover:text-green-dark transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white text-lg mb-6">Program</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-gold-main">Admin Sales</a></li>
+                        <li><a href="#" class="hover:text-gold-main">Digital Marketing</a></li>
+                        <li><a href="#" class="hover:text-gold-main">Video Editing</a></li>
+                        <li><a href="#" class="hover:text-gold-main">Web Development</a></li>
+                        <li><a href="#" class="hover:text-gold-main">Human Resource</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white text-lg mb-6">Tentang</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-gold-main">Profil Perusahaan</a></li>
+                        <li><a href="#" class="hover:text-gold-main">Cabang Kami</a></li>
+                        <li><a href="#" class="hover:text-gold-main">Kerjasama Mitra</a></li>
+                        <li><a href="#" class="hover:text-gold-main">Karir Alumni</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-white text-lg mb-6">Kontak</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-3 text-gold-main" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Jakarta, Indonesia
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-3 text-gold-main" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            halo@panaralearning.com
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-3 text-gold-main" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            +62 856-0092-3313
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 text-center text-xs">
+                Copyright © 2026 Panara Learning. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA -->
+    <div id="sticky-cta" class="hidden-cta fixed bottom-0 left-0 w-full bg-white shadow-[0_-5px_20px_rgba(0,0,0,0.1)] p-4 z-[60] lg:hidden">
+        <a href="https://wa.me/6285600923313" class="btn-primary w-full py-4 text-center">Daftar Sekarang</a>
+    </div>
+
+    <script>
+        // Hamburger Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Accordion Logic
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            content.classList.toggle('active');
+        }
+
+        // Reveal Animation on Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        // Sticky CTA Logic
+        const stickyCta = document.getElementById('sticky-cta');
+        function handleStickyCta() {
+            if (window.scrollY > 500) {
+                stickyCta.classList.add('show');
+            } else {
+                stickyCta.classList.remove('show');
+            }
+        }
+
+        window.addEventListener("scroll", () => {
+            reveal();
+            handleStickyCta();
+        });
+
+        // Initial check
+        reveal();
+    </script>
+</body>
+</html>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sticky = document.getElementById('sticky-cta');
+window.addEventListener('scroll', () => {
+  window.scrollY > 500 ? sticky?.classList.remove('hidden-cta') : sticky?.classList.add('hidden-cta');
+});
+
+// Smooth scroll untuk anchor
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>

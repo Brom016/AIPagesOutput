@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bimbel Stan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #059669;
+  --accent: #10b981;
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); overflow-x: hidden; color: #1e293b; line-height: 1.6; }
+
+/* FIX: AUTO CONTRAST UTILITIES */
+.bg-slate-900, .bg-gray-900, .bg-black, .bg-indigo-950 { color: #f8fafc !important; }
+.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, 
+.bg-gray-900 h1, .bg-gray-900 h2, .bg-gray-900 h3, 
+.bg-black h1, .bg-black h2, .bg-black h3 { color: #ffffff !important; }
+.bg-slate-900 p, .bg-gray-900 p, .bg-black p { color: #cbd5e1 !important; }
+
+/* PREMIUM BUTTON DESIGN */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white !important;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  padding: 1.25rem 2.5rem;
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px -5px color-mix(in srgb, var(--primary), transparent 50%);
+  text-decoration: none !important;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--primary), transparent 40%);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pricing-card { border: 2px solid var(--primary); }
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+#sticky-cta.hidden-cta { transform: translateY(100px); opacity: 0; pointer-events: none; }
+#sticky-cta { transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: fixed; bottom: 1.5rem; left: 1rem; right: 1rem; z-index: 50; }
+@media (min-width: 768px) { #sticky-cta { width: 400px; left: auto; right: 2rem; } }
+</style>
+</head>
+<body class="bg-slate-50">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bimbel PKN STAN Terbaik di Indonesia - PT. Pendidikan Abdi Negara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #1A3A6B;
+      --primary-dark: #0F2347;
+      --accent: #F4A800;
+      --accent-light: #FFD166;
+      --white: #FFFFFF;
+      --light-bg: #F5F7FA;
+      --text: #1E1E2E;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --radius: 12px;
+      --radius-sm: 6px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background-color: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .bg-primary { background-color: var(--primary); }
+    .bg-primary-dark { background-color: var(--primary-dark); }
+    .bg-accent { background-color: var(--accent); }
+    .text-primary { color: var(--primary); }
+    .text-accent { color: var(--accent); }
+    .border-accent { border-color: var(--accent); }
+
+    /* Animations */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.3); }
+    }
+    .hero-badge-dot { animation: pulse 2s infinite; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar logic */
+    #site-header {
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    #site-header.scrolled {
+      background-color: var(--primary-dark);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Dropdown effect */
+    .nav-dropdown {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .nav-item:hover .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: white;
+    }
+    .nav-item:hover .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Cards & Hovers */
+    .advantage-card {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .advantage-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .advantage-card:hover::after { transform: scaleX(1); }
+    .advantage-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+      border-color: transparent;
+    }
+
+    .service-card {
+      transition: all 0.3s ease;
+    }
+    .service-card:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(15, 35, 71, 0.3);
+    }
+    .service-card:hover * { color: white !important; }
+    .service-card:hover .icon-wrap { background-color: rgba(244, 168, 0, 0.2); }
+    .service-card:hover .arrow-icon { color: var(--accent) !important; }
+
+    /* Footer link effect */
+    .footer-link { transition: padding-left 0.3s ease; }
+    .footer-link:hover { padding-left: 4px; color: var(--accent-light); }
+
+    /* Mobile Nav */
+    .mobile-nav.open { display: flex !important; }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-light);
+      transform: scale(1.05);
+    }
+
+    .hidden-cta {
+      transform: translateY(100px);
+      transition: transform 0.4s ease;
+    }
+    .hidden-cta.show {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Navbar -->
+  <header id="site-header" class="fixed top-0 left-0 w-full z-50 py-4">
+    <nav class="container mx-auto px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center font-bold text-primary-dark text-xl shadow-lg">B</div>
+        <span class="text-white font-heading font-bold text-lg tracking-tight">BIMBEL STAN</span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-8 text-white font-semibold">
+        <a href="#" class="hover:text-accent transition-colors">Beranda</a>
+        <div class="nav-item relative cursor-pointer group flex items-center gap-1">
+          Layanan
+          <svg class="chevron-icon w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          <div class="nav-dropdown w-56 bg-white text-text p-4 rounded-xl shadow-2xl top-full mt-2">
+            <a href="#" class="block py-2 px-3 hover:bg-light-bg rounded-lg transition-colors">Bimbel Offline</a>
+            <a href="#" class="block py-2 px-3 hover:bg-light-bg rounded-lg transition-colors">Bimbel Online</a>
+            <a href="#" class="block py-2 px-3 hover:bg-light-bg rounded-lg transition-colors">Tryout CAT</a>
+          </div>
+        </div>
+        <a href="#" class="hover:text-accent transition-colors">Wilayah</a>
+        <a href="#" class="hover:text-accent transition-colors">Tentang</a>
+        <a href="https://wa.me/6285600923313" class="bg-accent text-primary-dark px-5 py-2 rounded-full font-bold hover:bg-white transition-all">Daftar</a>
+      </div>
+
+      <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 z-[60]">
+        <span class="w-7 h-1 bg-white rounded-full transition-all"></span>
+        <span class="w-7 h-1 bg-white rounded-full transition-all"></span>
+        <span class="w-7 h-1 bg-white rounded-full transition-all"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div id="mobile-nav" class="mobile-nav hidden fixed inset-0 bg-primary-dark z-50 flex-col items-center justify-center text-center p-10">
+    <div class="flex flex-col gap-8 text-white">
+      <div class="mb-4">
+        <h3 class="text-accent text-sm uppercase tracking-widest mb-4">Menu Utama</h3>
+        <a href="#" class="block text-2xl font-bold py-2">Beranda</a>
+        <a href="#" class="block text-2xl font-bold py-2">Layanan</a>
+        <a href="#" class="block text-2xl font-bold py-2">Wilayah</a>
+      </div>
+      <div>
+        <h3 class="text-accent text-sm uppercase tracking-widest mb-4">Perusahaan</h3>
+        <a href="#" class="block text-2xl font-bold py-2">Tentang Kami</a>
+        <a href="#" class="block text-2xl font-bold py-2">Karir</a>
+      </div>
+      <a href="https://wa.me/6285600923313" class="btn-primary">Daftar</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-gradient-to-br from-[#0F2347] via-[#1A3A6B] to-[#1e5799]">
+    <!-- Decor -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 20% 30%, #F4A800 0%, transparent 40%), radial-gradient(circle at 80% 70%, #FFFFFF 0%, transparent 40%);"></div>
+    <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('data:image/svg+xml,<svg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0l40 40M40 0L0 40\" stroke=\"white\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\"/></svg>');"></div>
+
+    <div class="container mx-auto px-6 py-20 relative z-10 flex flex-col lg:flex-row items-center gap-16">
+      <div class="w-full lg:w-1/2 text-white">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 mb-6 reveal">
+          <span class="w-2 h-2 bg-accent rounded-full hero-badge-dot"></span>
+          <span class="text-xs md:text-sm font-bold uppercase tracking-wider">Bimbel STAN #1 Terpercaya Indonesia</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6 reveal">
+          Bimbel PKN STAN <br>
+          <span class="text-accent">Terbaik di Indonesia</span>
+        </h1>
+        <p class="text-lg text-white/80 mb-10 max-w-xl reveal">
+          Persiapan intensif dengan kurikulum terbaru untuk menembus ambang batas SPMB PKN STAN. Bergabunglah bersama 500+ alumni kami.
+        </p>
+        
+        <div class="flex flex-wrap gap-4 reveal">
+          <a href="#pricing" class="btn-primary">Daftar</a>
+          <a href="https://wa.me/6285600923313" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-md font-bold transition-all">Konsultasi</a>
+        </div>
+
+        <div class="mt-12 grid grid-cols-3 gap-6 reveal">
+          <div>
+            <div class="text-3xl font-bold text-accent">500+</div>
+            <div class="text-sm text-white/60">Alumni Lulus</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-accent">30+</div>
+            <div class="text-sm text-white/60">Kota di Indonesia</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-accent">2019</div>
+            <div class="text-sm text-white/60">Berdiri Sejak</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="w-full lg:w-1/2 relative reveal">
+        <div class="bg-white p-8 rounded-[24px] shadow-2xl relative z-20">
+          <div class="absolute -top-4 -right-4 bg-accent text-primary-dark font-bold px-4 py-1 rounded-lg text-sm shadow-lg">⭐ Terpercaya</div>
+          
+          <div class="flex items-center gap-4 mb-8">
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-2xl">📊</div>
+            <div>
+              <h3 class="font-bold text-lg text-primary-dark">Grafik Kelulusan Siswa</h3>
+              <p class="text-sm text-text-muted">Rata-rata peningkatan skor</p>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-2"><span>TKD/SKD</span> <span>92%</span></div>
+              <div class="h-3 bg-light-bg rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-primary to-accent" style="width: 92%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-2"><span>Psikotes</span> <span>88%</span></div>
+              <div class="h-3 bg-light-bg rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-primary to-accent" style="width: 88%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-2"><span>Tes Fisik</span> <span>85%</span></div>
+              <div class="h-3 bg-light-bg rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-primary to-accent" style="width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-2"><span>Lolos Akhir</span> <span>78%</span></div>
+              <div class="h-3 bg-light-bg rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-primary to-accent" style="width: 78%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Cards -->
+        <div class="absolute -bottom-6 -left-6 bg-primary-dark text-white p-4 rounded-xl shadow-xl z-30 hidden md:block">
+          <div class="text-xl font-bold text-accent">100%</div>
+          <div class="text-[10px] uppercase tracking-wider font-semibold">Kurikulum Update</div>
+        </div>
+        <div class="absolute -top-10 right-10 bg-white p-4 rounded-xl shadow-xl z-10 hidden md:block border border-border">
+          <div class="text-xl font-bold text-primary">#1</div>
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-text-muted">Pilihan Utama</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Kami -->
+  <section class="py-24 bg-white reveal">
+    <div class="container mx-auto px-6 text-center max-w-3xl">
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-dark mb-8">Tentang Kami</h2>
+      <p class="text-lg text-text-muted leading-relaxed">
+        <strong>PT. Pendidikan Abdi Negara</strong> adalah lembaga pendidikan profesional yang fokus membantu calon mahasiswa menembus PKN STAN. Dengan pengalaman meluluskan <strong>500+ alumni</strong>, kami menyediakan <strong>kisi-kisi terbaru</strong> dan metode pembelajaran efektif yang disesuaikan dengan standar seleksi resmi pemerintah.
+      </p>
+    </div>
+  </section>
+
+  <!-- Keunggulan -->
+  <section class="py-24 bg-[#F5F7FA]">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-dark mb-4">Mengapa Memilih Kami?</h2>
+        <div class="w-20 h-1.5 bg-accent mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- 01 -->
+        <div class="advantage-card bg-white p-8 rounded-xl border border-border reveal">
+          <span class="absolute top-4 right-6 text-6xl font-bold text-accent-light opacity-30 font-heading">01</span>
+          <h3 class="text-xl font-bold text-primary-dark mt-4 mb-4">Garansi 100%</h3>
+          <p class="text-text-muted text-sm leading-relaxed">Kami memberikan jaminan kualitas pengajaran hingga Anda benar-benar menguasai materi.</p>
+        </div>
+        <!-- 02 -->
+        <div class="advantage-card bg-white p-8 rounded-xl border border-border reveal">
+          <span class="absolute top-4 right-6 text-6xl font-bold text-accent-light opacity-30 font-heading">02</span>
+          <h3 class="text-xl font-bold text-primary-dark mt-4 mb-4">Pembelajaran Fleksibel</h3>
+          <p class="text-text-muted text-sm leading-relaxed">Pilihan kelas online maupun offline dengan jadwal yang dapat disesuaikan kebutuhan Anda.</p>
+        </div>
+        <!-- 03 -->
+        <div class="advantage-card bg-white p-8 rounded-xl border border-border reveal">
+          <span class="absolute top-4 right-6 text-6xl font-bold text-accent-light opacity-30 font-heading">03</span>
+          <h3 class="text-xl font-bold text-primary-dark mt-4 mb-4">Pelayanan Tanpa Libur</h3>
+          <p class="text-text-muted text-sm leading-relaxed">Tim support dan pengajar kami siap membantu konsultasi Anda setiap hari tanpa hari libur.</p>
+        </div>
+        <!-- 04 -->
+        <div class="advantage-card bg-white p-8 rounded-xl border border-border reveal">
+          <span class="absolute top-4 right-6 text-6xl font-bold text-accent-light opacity-30 font-heading">04</span>
+          <h3 class="text-xl font-bold text-primary-dark mt-4 mb-4">Semua Alur Tes</h3>
+          <p class="text-text-muted text-sm leading-relaxed">Materi lengkap dari SKD, Psikotes, Tes Kesehatan hingga Tes Fisik dalam satu program.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kepercayaan -->
+  <section class="py-24 bg-white overflow-hidden">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col lg:flex-row gap-16 items-center">
+        <!-- Left List -->
+        <div class="w-full lg:w-1/2 space-y-4 reveal">
+          <h2 class="text-4xl font-bold text-primary-dark mb-8">Bukti Kepercayaan Kami</h2>
+          
+          <div class="flex items-center gap-5 p-4 rounded-xl border border-border bg-white hover:border-primary hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 bg-primary rounded-lg flex-shrink-0 flex items-center justify-center text-white">🗓️</div>
+            <div>
+              <h4 class="font-bold text-primary-dark group-hover:text-primary transition-colors">Berdiri sejak 2019</h4>
+              <p class="text-sm text-text-muted">Pengalaman bertahun-tahun membimbing calon staners.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-5 p-4 rounded-xl border border-border bg-white hover:border-primary hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 bg-primary rounded-lg flex-shrink-0 flex items-center justify-center text-white">📍</div>
+            <div>
+              <h4 class="font-bold text-primary-dark group-hover:text-primary transition-colors">30+ Kota</h4>
+              <p class="text-sm text-text-muted">Jaringan bimbingan yang luas di seluruh Indonesia.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-5 p-4 rounded-xl border border-border bg-white hover:border-primary hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 bg-primary rounded-lg flex-shrink-0 flex items-center justify-center text-white">📰</div>
+            <div>
+              <h4 class="font-bold text-primary-dark group-hover:text-primary transition-colors">Diliput 10+ Media</h4>
+              <p class="text-sm text-text-muted">Eksistensi kami diakui oleh berbagai media nasional.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-5 p-4 rounded-xl border border-border bg-white hover:border-primary hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 bg-primary rounded-lg flex-shrink-0 flex items-center justify-center text-white">👥</div>
+            <div>
+              <h4 class="font-bold text-primary-dark group-hover:text-primary transition-colors">1.000++ Alumni Group</h4>
+              <p class="text-sm text-text-muted">Komunitas alumni yang solid dan saling berbagi info.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-5 p-4 rounded-xl border border-border bg-white hover:border-primary hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 bg-primary rounded-lg flex-shrink-0 flex items-center justify-center text-white">💻</div>
+            <div>
+              <h4 class="font-bold text-primary-dark group-hover:text-primary transition-colors">Aplikasi CAT Terbaru</h4>
+              <p class="text-sm text-text-muted">Sistem simulasi ujian yang mirip dengan aslinya.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-5 p-4 rounded-xl border border-border bg-white hover:border-primary hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 bg-primary rounded-lg flex-shrink-0 flex items-center justify-center text-white">🏢</div>
+            <div>
+              <h4 class="font-bold text-primary-dark group-hover:text-primary transition-colors">Badan Hukum Resmi PT</h4>
+              <p class="text-sm text-text-muted">Berdiri legal di bawah PT. Pendidikan Abdi Negara.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-5 p-4 rounded-xl border border-border bg-white hover:border-primary hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 bg-primary rounded-lg flex-shrink-0 flex items-center justify-center text-white">🤝</div>
+            <div>
+              <h4 class="font-bold text-primary-dark group-hover:text-primary transition-colors">Kerjasama 100+ Sekolah</h4>
+              <p class="text-sm text-text-muted">Bekerja sama dengan SMA/MA ternama di Indonesia.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Stats Grid -->
+        <div class="w-full lg:w-1/2 reveal">
+          <div class="bg-primary-dark rounded-[32px] p-10 md:p-16 grid grid-cols-2 gap-x-8 gap-y-12">
+            <div>
+              <div class="text-4xl md:text-5xl font-extrabold text-accent mb-2">500+</div>
+              <div class="text-white/60 text-sm font-semibold uppercase">Alumni Lulus STAN</div>
+            </div>
+            <div>
+              <div class="text-4xl md:text-5xl font-extrabold text-accent mb-2">30+</div>
+              <div class="text-white/60 text-sm font-semibold uppercase">Kota</div>
+            </div>
+            <div>
+              <div class="text-4xl md:text-5xl font-extrabold text-accent mb-2">10+</div>
+              <div class="text-white/60 text-sm font-semibold uppercase">Liputan Media</div>
+            </div>
+            <div>
+              <div class="text-4xl md:text-5xl font-extrabold text-accent mb-2">2019</div>
+              <div class="text-white/60 text-sm font-semibold uppercase">Tahun Berdiri</div>
+            </div>
+            <div>
+              <div class="text-4xl md:text-5xl font-extrabold text-accent mb-2">100+</div>
+              <div class="text-white/60 text-sm font-semibold uppercase">Sekolah Mitra</div>
+            </div>
+            <div>
+              <div class="text-4xl md:text-5xl font-extrabold text-accent mb-2">1000+</div>
+              <div class="text-white/60 text-sm font-semibold uppercase">Alumni Grup</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan -->
+  <section class="py-24 bg-white" id="pricing">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-dark mb-4">Layanan Unggulan Kami</h2>
+        <div class="w-20 h-1.5 bg-accent mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 1 -->
+        <div class="service-card p-8 bg-white border border-border rounded-2xl flex flex-col items-center text-center reveal">
+          <div class="icon-wrap w-16 h-16 bg-light-bg rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all">🏛️</div>
+          <h3 class="text-lg font-bold text-primary-dark mb-2">Bimbel STAN Offline</h3>
+          <p class="text-sm text-text-muted mb-6">Belajar tatap muka langsung di kelas intensif.</p>
+          <div class="mt-auto arrow-icon text-primary font-bold">→</div>
+        </div>
+        <!-- 2 -->
+        <div class="service-card p-8 bg-white border border-border rounded-2xl flex flex-col items-center text-center reveal">
+          <div class="icon-wrap w-16 h-16 bg-light-bg rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all">🌐</div>
+          <h3 class="text-lg font-bold text-primary-dark mb-2">Bimbel STAN Online</h3>
+          <p class="text-sm text-text-muted mb-6">Akses materi kapan saja melalui Zoom & Apps.</p>
+          <div class="mt-auto arrow-icon text-primary font-bold">→</div>
+        </div>
+        <!-- 3 -->
+        <div class="service-card p-8 bg-white border border-border rounded-2xl flex flex-col items-center text-center reveal">
+          <div class="icon-wrap w-16 h-16 bg-light-bg rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all">🎁</div>
+          <h3 class="text-lg font-bold text-primary-dark mb-2">Bimbel STAN Gratis</h3>
+          <p class="text-sm text-text-muted mb-6">Program bimbingan khusus untuk jalur prestasi.</p>
+          <div class="mt-auto arrow-icon text-primary font-bold">→</div>
+        </div>
+        <!-- 4 -->
+        <div class="service-card p-8 bg-white border border-border rounded-2xl flex flex-col items-center text-center reveal">
+          <div class="icon-wrap w-16 h-16 bg-light-bg rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all">🎯</div>
+          <h3 class="text-lg font-bold text-primary-dark mb-2">Tryout CAT STAN</h3>
+          <p class="text-sm text-text-muted mb-6">Uji kemampuan dengan sistem CAT standar asli.</p>
+          <div class="mt-auto arrow-icon text-primary font-bold">→</div>
+        </div>
+        <!-- 5 -->
+        <div class="service-card p-8 bg-white border border-border rounded-2xl flex flex-col items-center text-center reveal">
+          <div class="icon-wrap w-16 h-16 bg-light-bg rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all">🏃</div>
+          <h3 class="text-lg font-bold text-primary-dark mb-2">Bimbel Fisik STAN</h3>
+          <p class="text-sm text-text-muted mb-6">Persiapan tes kesehatan dan kebugaran fisik.</p>
+          <div class="mt-auto arrow-icon text-primary font-bold">→</div>
+        </div>
+        <!-- 6 -->
+        <div class="service-card p-8 bg-white border border-border rounded-2xl flex flex-col items-center text-center reveal">
+          <div class="icon-wrap w-16 h-16 bg-light-bg rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all">📝</div>
+          <h3 class="text-lg font-bold text-primary-dark mb-2">Bimbel SKD STAN</h3>
+          <p class="text-sm text-text-muted mb-6">Fokus materi TKP, TIU, dan TWK paling akurat.</p>
+          <div class="mt-auto arrow-icon text-primary font-bold">→</div>
+        </div>
+        <!-- 7 -->
+        <div class="service-card p-8 bg-white border border-border rounded-2xl flex flex-col items-center text-center reveal">
+          <div class="icon-wrap w-16 h-16 bg-light-bg rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all">🧠</div>
+          <h3 class="text-lg font-bold text-primary-dark mb-2">Bimbel Psikotes STAN</h3>
+          <p class="text-sm text-text-muted mb-6">Latihan psikometri dan kepribadian mendalam.</p>
+          <div class="mt-auto arrow-icon text-primary font-bold">→</div>
+        </div>
+        <!-- 8 -->
+        <div class="service-card p-8 bg-white border border-border rounded-2xl flex flex-col items-center text-center reveal">
+          <div class="icon-wrap w-16 h-16 bg-light-bg rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all">✨</div>
+          <h3 class="text-lg font-bold text-primary-dark mb-2">Dan Layanan Lainnya</h3>
+          <p class="text-sm text-text-muted mb-6">Konsultasi pemilihan jurusan dan pendampingan.</p>
+          <div class="mt-auto arrow-icon text-primary font-bold">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wilayah Table -->
+  <section class="py-24 bg-light-bg overflow-hidden">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-dark mb-4">Cakupan Wilayah</h2>
+        <p class="text-text-muted">Kami hadir di seluruh penjuru Indonesia</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden reveal">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="bg-primary-dark text-white font-bold">
+                <th class="py-4 px-6 border-b border-primary">No</th>
+                <th class="py-4 px-6 border-b border-primary">Provinsi</th>
+                <th class="py-4 px-6 border-b border-primary">Kota Utama</th>
+                <th class="py-4 px-6 border-b border-primary">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="hover:bg-light-bg transition-colors">
+                <td class="py-4 px-6 font-semibold">1</td>
+                <td class="py-4 px-6">DI Yogyakarta</td>
+                <td class="py-4 px-6">Yogyakarta</td>
+                <td class="py-4 px-6">
+                  <span class="inline-flex items-center px-3 py-1 bg-[#D1FAE5] text-[#065F46] rounded-full text-xs font-bold">
+                    <span class="w-1.5 h-1.5 bg-[#065F46] rounded-full mr-2"></span>Tersedia
+                  </span>
+                </td>
+              </tr>
+              <!-- Generated Rows for 38 Provinces -->
+              <script>
+                const provinces = [
+                  ["Aceh", "Banda Aceh"], ["Sumatera Utara", "Medan"], ["Sumatera Barat", "Padang"], ["Riau", "Pekanbaru"], ["Jambi", "Jambi"], ["Sumatera Selatan", "Palembang"], ["Bengkulu", "Bengkulu"], ["Lampung", "Bandar Lampung"], ["Kep. Bangka Belitung", "Pangkalpinang"], ["Kep. Riau", "Tanjungpinang"], ["DKI Jakarta", "Jakarta"], ["Jawa Barat", "Bandung"], ["Jawa Tengah", "Semarang"], ["Jawa Timur", "Surabaya"], ["Banten", "Serang"], ["Bali", "Denpasar"], ["NTB", "Mataram"], ["NTT", "Kupang"], ["Kalimantan Barat", "Pontianak"], ["Kalimantan Tengah", "Palangkaraya"], ["Kalimantan Selatan", "Banjarmasin"], ["Kalimantan Timur", "Samarinda"], ["Kalimantan Utara", "Tanjung Selor"], ["Sulawesi Utara", "Manado"], ["Sulawesi Tengah", "Palu"], ["Sulawesi Selatan", "Makassar"], ["Sulawesi Tenggara", "Kendari"], ["Gorontalo", "Gorontalo"], ["Sulawesi Barat", "Mamuju"], ["Maluku", "Ambon"], ["Maluku Utara", "Sofifi"], ["Papua", "Jayapura"], ["Papua Barat", "Manokwari"], ["Papua Selatan", "Merauke"], ["Papua Tengah", "Nabire"], ["Papua Pegunungan", "Wamena"], ["Papua Barat Daya", "Sorong"]
+                ];
+                
+                provinces.forEach((item, index) => {
+                  document.write(`
+                    <tr class="hover:bg-light-bg transition-colors">
+                      <td class="py-4 px-6 font-semibold">${index + 2}</td>
+                      <td class="py-4 px-6">${item[0]}</td>
+                      <td class="py-4 px-6">${item[1]}</td>
+                      <td class="py-4 px-6">
+                        <span class="inline-flex items-center px-3 py-1 bg-[#D1FAE5] text-[#065F46] rounded-full text-xs font-bold">
+                          <span class="w-1.5 h-1.5 bg-[#065F46] rounded-full mr-2"></span>Tersedia
+                        </span>
+                      </td>
+                    </tr>
+                  `);
+                });
+              </script>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri -->
+  <section class="py-24 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-dark mb-4">Galeri Kegiatan</h2>
+        <div class="w-20 h-1.5 bg-accent mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 reveal">
+        <!-- Featured -->
+        <div class="lg:col-span-2 lg:row-span-2 relative group overflow-hidden rounded-2xl aspect-video bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center">
+          <span class="text-6xl group-hover:scale-110 transition-transform duration-500">🏢</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+            <h4 class="text-white font-bold text-2xl">Kegiatan Bimbel Offline</h4>
+            <p class="text-white/80 text-sm">Suasana belajar kondusif di pusat kota.</p>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="relative group overflow-hidden rounded-2xl aspect-[4/3] bg-gradient-to-br from-accent to-accent-light flex items-center justify-center">
+          <span class="text-5xl group-hover:scale-110 transition-transform duration-500">🎥</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <h4 class="text-white font-bold">Bimbel Online via Zoom</h4>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="relative group overflow-hidden rounded-2xl aspect-[4/3] bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+          <span class="text-5xl group-hover:scale-110 transition-transform duration-500">💻</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <h4 class="text-white font-bold">Tryout CAT STAN</h4>
+          </div>
+        </div>
+        <!-- Item 4 -->
+        <div class="relative group overflow-hidden rounded-2xl aspect-[4/3] bg-gradient-to-br from-[#1e5799] to-primary flex items-center justify-center">
+          <span class="text-5xl group-hover:scale-110 transition-transform duration-500">🏃‍♂️</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <h4 class="text-white font-bold">Latihan Fisik Bersama</h4>
+          </div>
+        </div>
+        <!-- Item 5 -->
+        <div class="relative group overflow-hidden rounded-2xl aspect-[4/3] bg-gradient-to-br from-primary-dark to-primary flex items-center justify-center">
+          <span class="text-5xl group-hover:scale-110 transition-transform duration-500">🧠</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <h4 class="text-white font-bold">Sesi Psikotes</h4>
+          </div>
+        </div>
+        <!-- Item 6 -->
+        <div class="relative group overflow-hidden rounded-2xl aspect-[4/3] bg-gradient-to-br from-accent-light to-accent flex items-center justify-center">
+          <span class="text-5xl group-hover:scale-110 transition-transform duration-500">🎓</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+            <h4 class="text-white font-bold">Wisuda & Pelepasan</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 bg-gradient-to-r from-primary-dark to-primary relative overflow-hidden">
+    <!-- Decor Circle -->
+    <div class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="container mx-auto px-6 text-center relative z-10">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8 reveal">Siap Jadi Bagian Dari PKN STAN?</h2>
+      <p class="text-white/70 text-lg mb-12 max-w-2xl mx-auto reveal">Jangan tunda kesempatan emasmu. Kuota terbatas untuk setiap batch!</p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal">
+        <a href="https://wa.me/6285600923313" class="w-full sm:w-auto px-10 py-5 rounded-xl text-white font-bold text-lg bg-[#25D366] hover:brightness-110 shadow-xl transition-all flex items-center justify-center gap-3">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12 0 2.159.57 4.186 1.564 5.94l-1.564 5.94 6.136-1.53c1.722.88 3.666 1.364 5.764 1.364 6.627 0 12-5.373 12-12s-5.373-12-12-12zm6.33 16.59c-.27.76-1.35 1.4-1.85 1.5-.41.08-.94.15-2.8-.57-2.38-.92-3.92-3.32-4.04-3.48-.12-.16-1-1.33-1-2.54 0-1.21.63-1.8 1.05-2.01.21-.11.45-.16.68-.16h.47c.18 0 .37.03.54.11.23.11.44.27.63.48l.74 1.78c.11.26.11.51.04.76-.08.26-.21.43-.37.62l-.46.54c-.16.19-.34.39-.14.73.2.34.89 1.47 1.91 2.38 1.31 1.17 2.41 1.53 2.75 1.7.34.17.54.14.74-.09.21-.23.89-1.04 1.13-1.4.24-.36.48-.3.8-.19l2.25 1.05c.32.16.53.24.6.36.07.12.07.7.07 1.44z"/></svg>
+          Daftar Sekarang
+        </a>
+        <a href="#pricing" class="w-full sm:w-auto btn-primary px-10 py-5 text-lg">Lihat Paket</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-primary-dark pt-20 pb-10 border-t border-white/10">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-white">
+      <div>
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center font-bold text-primary-dark text-xl">B</div>
+          <span class="font-heading font-bold text-xl tracking-tight uppercase">BIMBEL STAN</span>
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed">
+          Lembaga persiapan PKN STAN terbaik di bawah naungan PT. Pendidikan Abdi Negara. Berkomitmen mencetak abdi negara yang cerdas dan berintegritas.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-lg mb-8 border-l-4 border-accent pl-4">Layanan Kami</h4>
+        <ul class="space-y-4 text-white/70">
+          <li><a href="#" class="footer-link block">Bimbel Offline</a></li>
+          <li><a href="#" class="footer-link block">Bimbel Online</a></li>
+          <li><a href="#" class="footer-link block">Tryout CAT Online</a></li>
+          <li><a href="#" class="footer-link block">Pelatihan Fisik</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-lg mb-8 border-l-4 border-accent pl-4">Wilayah</h4>
+        <ul class="space-y-4 text-white/70">
+          <li><a href="#" class="footer-link block">Pulau Jawa</a></li>
+          <li><a href="#" class="footer-link block">Pulau Sumatera</a></li>
+          <li><a href="#" class="footer-link block">Pulau Kalimantan</a></li>
+          <li><a href="#" class="footer-link block">Area Lainnya</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-lg mb-8 border-l-4 border-accent pl-4">Hubungi Kami</h4>
+        <p class="text-white/70 text-sm mb-4">Jl. Pendidikan No. 123, Yogyakarta, Indonesia</p>
+        <p class="text-white/70 text-sm mb-4">Email: halo@bimbelstan.id</p>
+        <p class="text-white/70 text-sm">CS: +62 856-0092-3313</p>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-6 mt-20 pt-8 border-t border-white/10 text-center text-white/40 text-sm">
+      <p>Copyright &copy; 2026 PT. Pendidikan Abdi Negara. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA Mobile -->
+  <div id="sticky-cta" class="fixed bottom-0 left-0 w-full p-4 z-[45] lg:hidden hidden-cta">
+    <a href="https://wa.me/6285600923313" class="btn-primary w-full shadow-2xl">Beli Sekarang</a>
+  </div>
+
+  <script>
+    // Scroll Listener for Navbar
+    const header = document.getElementById('site-header');
+    const stickyCta = document.getElementById('sticky-cta');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+        stickyCta.classList.add('show');
+      } else {
+        header.classList.remove('scrolled');
+        stickyCta.classList.remove('show');
+      }
+    });
+
+    // Mobile Hamburger Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+      document.body.classList.toggle('overflow-hidden');
+    });
+
+    // Intersection Observer for Reveal Animations
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sticky = document.getElementById('sticky-cta');
+window.addEventListener('scroll', () => {
+  window.scrollY > 500 ? sticky?.classList.remove('hidden-cta') : sticky?.classList.add('hidden-cta');
+});
+
+// Smooth scroll untuk anchor
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
