@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Halaman - AI Pages Output</title>
+<style>
+  :root {
+    --border: #d9d9d9;
+    --header-bg: #1f2937;
+    --header-text: #ffffff;
+    --row-alt: #f7f7f8;
+    --link: #2563eb;
+    --link-hover: #1d4ed8;
+    --text: #1f2937;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #ffffff;
+    color: var(--text);
+    margin: 0;
+    padding: 40px 20px;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+  p.sub {
+    color: #6b7280;
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  thead th {
+    background: var(--header-bg);
+    color: var(--header-text);
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 600;
+  }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tbody tr:nth-child(even) {
+    background: var(--row-alt);
+  }
+  tbody tr:hover {
+    background: #eef2ff;
+  }
+  td.no {
+    width: 40px;
+    color: #6b7280;
+  }
+  td.web {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9rem;
+  }
+  a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+  }
+  @media (max-width: 600px) {
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tbody tr {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 10px;
+      padding: 8px 4px;
+    }
+    tbody td {
+      border-bottom: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: #6b7280;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Daftar Halaman</h1>
+  <p class="sub">Index hasil dari repo <a href="https://github.com/Brom016/AIPagesOutput" target="_blank" rel="noopener">AIPagesOutput</a></p>
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Web</th>
+        <th>Prompt</th>
+        <th>Hasil</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="no" data-label="No">1</td>
+        <td class="web" data-label="Web">bimbelkedinasanterdekat.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/bimbelkedinasan.md" target="_blank" rel="noopener">bimbelkedinasan.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/bimbel-kedinasan.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">2</td>
+        <td class="web" data-label="Web">bimbelstanterbaik.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/bimbelstan.md" target="_blank" rel="noopener">bimbelstan.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/bimbel-stan.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">3</td>
+        <td class="web" data-label="Web">bimbeltnipolriterdekat.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/bimbeltnipolriterdekat.md" target="_blank" rel="noopener">bimbeltnipolriterdekat.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/bimbel-tni-polri.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">4</td>
+        <td class="web" data-label="Web">lesprivatterdekat.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/lesprivate.md" target="_blank" rel="noopener">lesprivate.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/les-private.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">5</td>
+        <td class="web" data-label="Web">lesrenangterdekat.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/lesrenang.md" target="_blank" rel="noopener">lesrenang.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/les-renang.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">6</td>
+        <td class="web" data-label="Web">panaraacademy.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/panaraacademy.md" target="_blank" rel="noopener">panaraacademy.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/panara-academy.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">7</td>
+        <td class="web" data-label="Web">Panaraclass.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/panaraclass.md" target="_blank" rel="noopener">panaraclass.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/panara-class.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">8</td>
+        <td class="web" data-label="Web">panaraeducation.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/panaraeducation.md" target="_blank" rel="noopener">panaraeducation.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/panara-education.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">9</td>
+        <td class="web" data-label="Web">panaralearning.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/panaralearning.md" target="_blank" rel="noopener">panaralearning.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/panara-learning.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">10</td>
+        <td class="web" data-label="Web">panaraschool.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/panaraschool.md" target="_blank" rel="noopener">panaraschool.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/panara-school.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+      <tr>
+        <td class="no" data-label="No">11</td>
+        <td class="web" data-label="Web">panaratraining.web.id</td>
+        <td data-label="Prompt"><a href="https://github.com/Brom016/AIPagesOutput/blob/main/pagesprompt/panaratraining.md" target="_blank" rel="noopener">panaratraining.md</a></td>
+        <td data-label="Hasil"><a href="https://brom016.github.io/AIPagesOutput/panara-training.html" target="_blank" rel="noopener">Lihat Halaman</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
